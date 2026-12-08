@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 1000 800">
+  <defs>
+    <path id="leaf" d="M0,-95 C50,-45 65,25 0,95 C-65,25 -50,-45 0,-95Z"/>
+  </defs>
+  <use href="#leaf" fill="#FBB917" transform="translate(535,148)"/>
+  <use href="#leaf" fill="#F2677F" transform="translate(408,215) rotate(-52) scale(.72)"/>
+  <use href="#leaf" fill="#C9D52A" transform="translate(672,215) rotate(52) scale(.72)"/>
+  <use href="#leaf" fill="#C9D52A" transform="translate(305,318) rotate(-78) scale(.68)"/>
+  <use href="#leaf" fill="#F2677F" transform="translate(775,318) rotate(78) scale(.68)"/>
+  <use href="#leaf" fill="#8DC63F" transform="translate(540,300) rotate(25) scale(.48)"/>
+  <ellipse cx="543" cy="486" rx="45" ry="40" fill="#4A2814"/>
+  <path fill="#4A2814" d="M432,420 C405,470 430,525 465,562 C497,612 500,690 482,770 L604,770 C586,690 589,612 621,562 C656,525 681,470 654,420 C643,482 612,545 543,545 C474,545 443,482 432,420Z"/>
+  <g fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="72" text-anchor="middle">
+    <text x="543" y="625">F</text><text x="543" y="692">U</text><text x="543" y="759">N</text>
+  </g>
+  <path fill="#BDBEC0" d="M60,692 C260,605 430,640 543,822 L512,822 C445,712 340,690 250,730Z"/>
+  <path fill="#BDBEC0" d="M1026,692 C826,605 656,640 543,822 L574,822 C641,712 746,690 876,742Z"/>
+</svg>

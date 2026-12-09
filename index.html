@@ -991,7 +991,7 @@
     const areaCnt=new Set([...PROGRAMS.kids,...PROGRAMS.baby].map(a=>a.area)).size;
     const mp=document.getElementById('menu-prog'); if(mp) mp.textContent=`${areaCnt}개 영역 ${uniq.size}종 프로그램`;
     const areaBlock=a=>`
-        <div class="area"><h3>${a.icon} ${a.area} <small>${a.items.length}개</small>${a.isNew?'<span class="chip-new" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:6px">NEW</span>':''}</h3>
+        <div class="area"><h3>${a.icon} ${a.area} <small>${a.items.length}개</small></h3>
           <div class="pgrid cov">${a.items.length?a.items.map(n=>card(n,a)).join(''):'<div class="pcard empty">프로그램 준비 중</div>'}</div>
         </div>`;
     // 검색: 이름·영역·소개·교재사에서 찾아요 (띄어쓰기 무시)
@@ -1020,7 +1020,7 @@
       if(filter&&filter!=='전체'&&!a) filter=null;
       chips.innerHTML=`<div class="agrid">`
         +`<button class="acard all${filter==='전체'?' on':''}" type="button" data-a="전체"><span class="ai">⭐</span><b>전체</b><small>${total(group)}종</small></button>`
-        +areas.map(x=>`<button class="acard${filter===x.area?' on':''}" type="button" data-a="${x.area}"><span class="ai">${x.icon}</span><b>${x.area}</b><small>${x.items.length}종</small>${x.isNew?'<span class="new">NEW</span>':''}</button>`).join('')
+        +areas.map(x=>`<button class="acard${filter===x.area?' on':''}" type="button" data-a="${x.area}"><span class="ai">${x.icon}</span><b>${x.area}</b><small>${x.items.length}종</small></button>`).join('')
         +`<a class="acard" href="#/goods"><span class="ai">🎒</span><b>교구 · 가방</b><small>신학기 준비물</small></a></div>`
         +(filter===null?`<p class="apick">👆 영역을 누르면 프로그램이 아래에 나와요</p>`
           :`<div class="alist-head" id="alist-head"><h3>${filter==='전체'?`전체 프로그램 <small>${total(group)}종</small>`:`${a.icon} ${a.area} 프로그램 <small>${a.items.length}종</small>`}</h3></div>`);

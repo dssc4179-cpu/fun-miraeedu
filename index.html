@@ -1006,7 +1006,7 @@
       ['그림책 행사','이야기 속 장면을 놀이와 체험으로 만나요.'],['안전행사','생활 속 안전을 몸으로 익혀요.'],
       ['직업·역할놀이 행사','여러 직업을 직접 체험해 봐요.'],['영어행사','영어로 즐기는 특별한 하루'],
       ['영아반 행사','영아 눈높이에 맞춘 오감 체험'],['놀이·테마 행사','계절과 테마에 맞춘 원내 체험'],
-      ['인형극 공연','원으로 찾아가는 인형극'],['물놀이 행사','여름 원내 물놀이'],['바운스놀이 행사','실내외 바운스 놀이터']];
+      ['인형극 공연','원으로 찾아가는 인형극']];
     let evTheme=0, libTab=0, libGroup='kids', bookId=null, curBook=null;
     const bsrc=p=>window.BOOKS.base+'p'+String(p).padStart(2,'0')+'.webp';
 
@@ -1096,7 +1096,7 @@
           <p class="tip">강사 일정과 진행 방식은 원 상황에 맞춰 상담 후 안내해 드립니다.</p>
         </div></section>`,
 
-      events:()=>hero('FUN EVENTS','우리 원에 오는 행사,<br>아이들의 특별한 하루','그림책과 인형극부터 물놀이와 바운스놀이까지, 우리 원에 맞는 행사를 골라 보세요.')+steps('events')+`
+      events:()=>hero('FUN EVENTS','우리 원에 오는 행사,<br>아이들의 특별한 하루','그림책과 인형극부터 안전·영어·역할놀이까지, 우리 원에 맞는 행사를 골라 보세요.')+steps('events')+`
         <section><div class="wrap">${head('EVENT GUIDE',`${EVENT_THEMES.length}가지 테마로 만나는 원내행사`,'테마를 누르면 행사별 사진과 안내를 보실 수 있습니다.')}
           <div class="themes" id="ev-themes">${EVENT_THEMES.map((t,i)=>`<button type="button" data-ev="${i}" class="${i===evTheme?'on':''}">${t[0]}<small>0</small></button>`).join('')}</div>
           <div class="box"><span class="kick">${EVENT_THEMES[evTheme][0]}</span><p style="margin:4px 0 16px">${EVENT_THEMES[evTheme][1]}</p>

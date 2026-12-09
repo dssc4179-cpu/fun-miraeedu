@@ -147,7 +147,7 @@
   .ev .th:has(.emo){background:color-mix(in srgb,var(--evc) 16%,#fff);display:grid;place-items:center}
   .ev .play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px}
   .ev .cnt,.ev .soon{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
-  .ev .soon{left:8px;right:auto;background:rgba(255,255,255,.92);color:var(--navy)}
+  .ev .soon{left:8px;right:auto;top:8px;bottom:auto;background:rgba(255,255,255,.92);color:var(--navy)}
   .ev small{color:var(--evc)}
   .ev-empty{border:1px dashed var(--line);border-radius:16px;padding:40px 16px;text-align:center;color:var(--sub);font-weight:700;background:#fafbfe}
   .lb-slide iframe{width:min(1100px,96vw);aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
@@ -1016,16 +1016,121 @@
     const uniq=new Set([...PROGRAMS.kids,...PROGRAMS.baby].flatMap(a=>a.items.map(n=>n.replace(/\s*\(Level A\)$/,''))));
     const areaCnt=new Set([...PROGRAMS.kids,...PROGRAMS.baby].map(a=>a.area)).size;
 
-    // 행사 테마 — [이름, 설명, 키, 색]  (놀이·테마 행사는 팀장님이 직접 채울 예정)
+    // 행사 테마 — [이름, 설명, 키, 색, 사진 없을 때 그림]  ※ 테마를 더하려면 한 줄 추가
     const EVENT_THEMES=[
-      ['그림책 행사','이야기 속 장면을 놀이와 체험으로 만나요.','picture','#c2416b'],['안전행사','교통·실종·응급 상황을 몸으로 익혀요.','safety','#d9512c'],
-      ['직업·역할놀이 행사','여러 직업과 역할이 되어 상상 속 세계를 경험해요.','job','#0f8383'],['영어행사','영어를 놀이와 체험으로 가깝게 만나요.','english','#1f8f6b'],
-      ['영아반 행사','영아의 감각과 생활 습관에 맞춘 놀이예요.','infant','#5f8a1c'],['놀이·테마 행사','가게 놀이부터 계절·전통 놀이, 가족 놀이까지 특별한 하루를 만들어요.','play','#6c4fd8'],
-      ['인형극 공연','인형극으로 무대의 즐거움을 나눠요.','stage','#9b3aa8'],
-      ['코딩 행사','몸과 놀이로 코딩의 원리를 만나요.','coding','#2f6fd6'],['독서 행사','책과 친해지는 즐거운 독서 축제예요.','reading','#c27a12'],
-      ['인문학 행사','세계와 역사, 사람을 생각하는 인문학 놀이예요.','humanities','#7a5a2e'],['환경프로젝트 행사','지구와 자연을 지키는 마음을 함께 키우는 환경 프로젝트예요.','eco','#2f8a4e'],['미술 행사','다양한 재료로 마음껏 표현하는 즐거운 미술 축제예요.','art','#d4568f'],['에어바운스 행사','실내외에서 신나게 뛰노는 에어바운스 놀이터예요.','airbounce','#e0702a']];
-    // 행사 목록 — t 이름, s 부제, k 테마, img 대표사진, g 사진 더보기, y 유튜브(지금은 안 씀), emo 사진 없을 때 그림, soon 사진·영상 준비 중
-    const EVENTS=[{"t":"파티를 좋아하는 악어","s":"","k":"picture","img":"events/e00.webp","soon":1},{"t":"암탉 아줌마의 이상한 하루","s":"","k":"picture","img":"events/e01.webp"},{"t":"언제나 너를 사랑해","s":"","k":"picture","img":"events/e02.webp","soon":1},{"t":"꼬마마녀와 비밀의 숲","s":"성폭력·아동학대 예방","k":"safety","img":"events/e03.webp"},{"t":"유괴범은 과연 누구","s":"실종·유괴 예방","k":"safety","img":"events/e04.webp","soon":1},{"t":"버스에서 무슨 일이","s":"교통안전","k":"safety","img":"events/e05.webp","soon":1},{"t":"비의 요정과 안전실험실","s":"교통·자연재해","k":"safety","img":"events/e06.webp","soon":1},{"t":"도와줘요 안전대장","s":"응급안전·CPR","k":"safety","img":"events/e07.webp","soon":1},{"t":"건축 사무소","s":"","k":"job","img":"events/e08.webp","soon":1},{"t":"꼬마 고고학자","s":"","k":"job","img":"events/e09.webp"},{"t":"탐정의 집","s":"","k":"job","img":"events/e10.webp"},{"t":"배고픈 상어의 뱃속탐험","s":"여름","k":"job","img":"events/e23.webp"},{"t":"슈퍼 히어로","s":"","k":"job","img":"events/e31.webp","soon":1},{"t":"유령의 성","s":"할로윈","k":"job","img":"events/e32.webp"},{"t":"외계인 가족의 변신놀이","s":"","k":"job","img":"events/e33.webp"},{"t":"이 치마가 이래봬도","s":"","k":"job","img":"events/e34.webp"},{"t":"시크릿 퍼레이드","s":"","k":"job","img":"events/e35.webp"},{"t":"상상모터쇼","s":"","k":"job","img":"events/e36.webp"},{"t":"맵프렌즈","s":"세계 지도 여행","k":"humanities","img":"events/e37.webp"},{"t":"헬로 매너스쿨","s":"Hello Manner School","k":"english","emo":"🎩","soon":1},{"t":"100세 헬시클럽","s":"100th Healthy Club","k":"english","emo":"💪","soon":1},{"t":"치카치카 칫솔 원정대","s":"","k":"infant","img":"events/e19.webp","soon":1},{"t":"말랑말랑 감각놀이 연구소","s":"","k":"infant","img":"events/e20.webp","soon":1},{"t":"흥문이의 입냄새","s":"인형극","k":"stage","img":"events/e43.webp","soon":1},{"t":"아빠맨의 탄생","s":"뮤지컬 인형극","k":"stage","img":"events/e44.webp","soon":1},{"t":"쿠키 상자에 들어간 젤리","s":"인형극","k":"stage","img":"events/e45.webp"},{"t":"화를 참지 못하는 페르갈","s":"인형극","k":"stage","img":"events/e46.webp","soon":1},{"t":"비둘기 탐정","s":"인형극","k":"stage","img":"events/e47.webp","soon":1}];
+      ['그림책 행사','이야기 속 장면을 놀이와 체험으로 만나요.','picture','#c2416b','📚'],
+      ['안전행사','교통·실종·응급 상황을 몸으로 익혀요.','safety','#d9512c','🚸'],
+      ['미술행사','다양한 재료로 마음껏 상상하고 표현해요.','art','#d4568f','🎨'],
+      ['명화체험행사','명화 속 화가를 만나고 작품처럼 꾸며 봐요.','masterpiece','#8a5cc2','🖼️'],
+      ['누리행사','누리과정 주제를 신나는 체험 행사로 만나요.','nuri','#0f8383','🌈'],
+      ['놀이 테마행사','계절·전통·여행까지, 원이 하루 동안 테마 놀이터가 돼요.','play','#6c4fd8','🎪'],
+      ['코딩행사','로봇·드론·3D펜으로 코딩과 AI를 놀이로 만나요.','coding','#2f6fd6','🤖'],
+      ['환경프로젝트 행사','지구와 자연을 지키는 마음을 함께 키워요.','eco','#2f8a4e','🌱'],
+      ['연결행사 (독서·인문학)','교육 프로그램과 이어지는 독서·인문학 행사예요.','link','#c27a12','📖'],
+      ['직업행사','여러 직업이 되어 일하는 즐거움을 경험해요.','job','#1f7a99','🧰'],
+      ['영어행사','영어를 놀이와 체험으로 가깝게 만나요.','english','#1f8f6b','🔤'],
+      ['인형극','원으로 찾아가는 인형극 공연이에요.','stage','#9b3aa8','🎭'],
+      ['에어바운스 놀이교구 대여','실내외에서 신나게 뛰노는 에어바운스와 놀이교구를 빌려 드려요.','bounce','#e0702a','🎈']];
+    // 행사 목록 — 테마 키별로 [이름, 부제, 대표사진, 사진 더보기[]]  ※ 사진은 events 폴더에 넣고 경로만 적으면 돼요
+    const EV_LIST={
+      picture:[
+        ['파티를 좋아하는 악어','','events/e00.webp'],
+        ['암탉 아줌마의 이상한 하루','','events/e01.webp']],
+      safety:[
+        ['꼬마마녀와 비밀의 숲','','events/e03.webp'],
+        ['유괴범은 과연 누구','','events/e04.webp'],
+        ['비의 요정과 안전실험실','','events/e06.webp'],
+        ['도와줘요 안전대장','','events/e07.webp'],
+        ['위기탈출 넘버원','']],
+      art:[
+        ['배고픈 상어의 뱃속탐험','','events/e23.webp'],
+        ['상상모터쇼','','events/e36.webp'],
+        ['비의 요정과 안전실험실','','events/e06.webp'],
+        ['TOY STORY',''],
+        ['KIDS FASHION','']],
+      masterpiece:[
+        ['빈센트 반 고흐',''],
+        ['오귀스트 르누아르',''],
+        ['앙리 마티스',''],
+        ['피에트 몬드리안','']],
+      nuri:[
+        ['유령의 성','','events/e32.webp'],
+        ['건축 사무소','','events/e08.webp'],
+        ['슈퍼 히어로','','events/e31.webp'],
+        ['시크릿 퍼레이드','','events/e35.webp'],
+        ['외계인 가족의 변신놀이','','events/e33.webp'],
+        ['이 치마가 이래봬도','','events/e34.webp']],
+      play:[
+        ['위기탈출 넘버원','파티별'],
+        ['파티별 공항','파티별'],
+        ['개똥이네 원두막','파티별'],
+        ['대한이 살았다','파티별'],
+        ['직업체험 테마랜드','파티별'],
+        ['군밤타령','파티별'],
+        ['캠핑 잼버리','파티별'],
+        ['백투더한양','파티별'],
+        ['키즈시네마','파티별'],
+        ['쓱싹쓱싹 대청소',''],
+        ['계절의 정원','정원사'],
+        ['공룡나라',''],
+        ['숲속 안전체험',''],
+        ['동물농장',''],
+        ['골프 세계여행',''],
+        ['수박캠프','']],
+      coding:[
+        ['3D펜',''],
+        ['드론','로니 & 제퍼'],
+        ['자율주행자동차','카니 & 티니봇'],
+        ['AI로봇 레오',''],
+        ['집게로봇 버디',''],
+        ['블럭로봇 브릭스',''],
+        ['VR 액션큐','']],
+      eco:[
+        ['숲속 생물 연구소',''],
+        ['야생동물 구조대',''],
+        ['어린이 꿀벌 지킴이','']],
+      link:[
+        ['독서 골든벨','책보'],
+        ['맵프렌즈','맵프렌즈','events/e37.webp']],
+      job:[
+        ['건축 사무소','','events/e08.webp'],
+        ['꼬마 고고학자','','events/e09.webp'],
+        ['탐정의 집','','events/e10.webp'],
+        ['천문학자',''],
+        ['수의사',''],
+        ['소방관',''],
+        ['계절의 정원','정원사'],
+        ['직업체험 테마랜드','파티별']],
+      english:[
+        ['HELLO MANNER SCHOOL',''],
+        ['100TH HEALTHY CLUB',''],
+        ['ALIEN WORLD','외계인 가족의 변신놀이','events/e33.webp'],
+        ['WHAT A STRANGE DAY FOR MRS. HEN','암탉 아줌마의 이상한 하루','events/e01.webp'],
+        ['HUNGRY SHARK','배고픈 상어의 뱃속탐험','events/e23.webp']],
+      stage:[
+        ['흥문이의 입냄새','','events/e43.webp'],
+        ['아빠맨의 탄생','','events/e44.webp'],
+        ['쿠키 상자에 들어간 젤리','','events/e45.webp'],
+        ['화를 참지 못하는 페르갈','','events/e46.webp'],
+        ['비둘기 탐정','','events/e47.webp'],
+        ['날아라 릴리',''],
+        ['포포와 친구들의 빙수 만들기',''],
+        ['목욕탕 괴물',''],
+        ['아기양 삼형제와 늑대',''],
+        ['아기염소',''],
+        ['황금물고기',''],
+        ['방귀대장 토미','']],
+      bounce:[
+        ['핑크레이싱','6×3m'],
+        ['홈바운스 고깔','2.4×2.8m'],
+        ['홈바운스 개구리','3.3×3m'],
+        ['빙글팡팡','4인용'],
+        ['천사시소','4인용'],
+        ['수박시소','4인용'],
+        ['기차','6인용'],
+        ['범퍼카','3개'],
+        ['빙그르 퍼니테이블','']]};
+    const EVENTS=Object.entries(EV_LIST).flatMap(([k,a])=>a.map(([t,s,img,g])=>({t,s:s||'',k,img,g})));
     let evTheme=0, libTab=0, libGroup='kids', bookId=null, curBook=null;
     const bsrc=p=>window.BOOKS.base+'p'+String(p).padStart(2,'0')+'.webp';
 
@@ -1115,13 +1220,13 @@
           <p class="tip">강사 일정과 진행 방식은 원 상황에 맞춰 상담 후 안내해 드립니다.</p>
         </div></section>`,
 
-      events:()=>hero('FUN EVENTS','우리 원에 오는 행사,<br>아이들의 특별한 하루','그림책과 인형극부터 안전·영어·역할놀이까지, 우리 원에 맞는 행사를 골라 보세요.')+steps('events')+`
+      events:()=>hero('FUN EVENTS','우리 원에 오는 행사,<br>아이들의 특별한 하루','그림책과 인형극부터 코딩·명화·에어바운스까지, 우리 원에 맞는 행사를 골라 보세요.')+steps('events')+`
         <section><div class="wrap">${head('EVENT GUIDE',`${EVENT_THEMES.length}가지 테마로 만나는 원내행사`,'테마를 누르면 행사별 사진과 안내를 보실 수 있습니다.')}
           <div class="themes" id="ev-themes">${EVENT_THEMES.map((t,i)=>`<button type="button" data-ev="${i}" class="${i===evTheme?'on':''}">${t[0]}<small>${EVENTS.filter(e=>e.k===t[2]).length}</small></button>`).join('')}</div>
           ${(()=>{const T=EVENT_THEMES[evTheme], L=EVENTS.filter(e=>e.k===T[2]), nv=L.filter(e=>e.y).length;
             return `<div class="box ev-box" style="--evc:${T[3]}"><span class="kick">행사 ${L.length}개${nv?` · 영상 ${nv}편`:''}</span><h3 style="margin:4px 0 2px">${T[0]}</h3><p style="margin:0 0 16px">${T[1]}</p>
             ${L.length?`<div class="g4 ev-grid">${L.map(e=>{const i=EVENTS.indexOf(e), n=(e.img?1:0)+(e.g||[]).length, open=e.y||n;
-              return `<article class="ev${open?' open':''}" ${open?`data-evo="${i}" tabindex="0" role="button" aria-label="${e.t} ${e.y?'영상':'사진'} 보기"`:''}><div class="th">${e.img?`<img src="${e.img}" alt="${e.t}" loading="lazy">`:`<span class="emo">${e.emo||'🎉'}</span><b class="emo-t">${e.t}</b>`}${e.y?'<i class="play">▶</i>':''}${!e.y&&n>1?`<i class="cnt">사진 ${n}</i>`:''}${e.soon?'<i class="soon">사진·영상 준비 중</i>':''}</div><div class="b"><small>${T[0]}${e.s?' · '+e.s:''}</small><h4>${e.t}</h4></div></article>`;}).join('')}</div>`
+              return `<article class="ev${open?' open':''}" ${open?`data-evo="${i}" tabindex="0" role="button" aria-label="${e.t} ${e.y?'영상':'사진'} 보기"`:''}><div class="th">${e.img?`<img src="${e.img}" alt="${e.t}" loading="lazy">`:`<span class="emo">${e.emo||T[4]||'🎉'}</span><b class="emo-t">${e.t}</b>`}${e.y?'<i class="play">▶</i>':''}${!e.y&&n>1?`<i class="cnt">사진 ${n}</i>`:''}${e.soon||!e.img?'<i class="soon">사진 준비 중</i>':''}</div><div class="b"><small>${T[0]}${e.s?' · '+e.s:''}</small><h4>${e.t}</h4></div></article>`;}).join('')}</div>`
               :`<div class="ev-empty">📷 행사 사진과 안내를 준비하고 있습니다. 궁금한 행사는 상담으로 먼저 문의해 주세요.</div>`}
             <div class="center" style="margin-top:18px">${ask('이 테마 행사 상담하기')}</div></div>`;})()}
             <p class="tip">영상과 사진은 촬영 당시 자료입니다. 현재 제공 여부와 행사 구성은 상담 시 확인해 주세요.</p>

@@ -446,6 +446,44 @@
     .stats .wrap{grid-template-columns:repeat(2,1fr)}
     .hero{padding-top:60px}
   }
+  /* 부모연수 (교육연수 PART 2) */
+  #pe-sec{scroll-margin-top:70px}
+  .pe-grp{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:22px;margin-bottom:22px;overflow:hidden;box-shadow:0 6px 20px rgba(30,40,80,.05)}
+  .pe-grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:22px 26px;background:var(--bg)}
+  .pe-grp summary::-webkit-details-marker{display:none}
+  .pe-no{font-weight:900;font-size:22px;color:var(--c);min-width:34px}
+  .pe-t{flex:1;display:flex;flex-direction:column;gap:3px}
+  .pe-kick{align-self:flex-start;background:var(--c);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px}
+  .pe-t b{font-size:22px;font-weight:900;color:var(--ink)}
+  .pe-t b em{font-style:normal;color:var(--c)}
+  .pe-t small{color:var(--sub);font-weight:700;font-size:13px}
+  .pe-chev{width:42px;height:42px;border-radius:50%;background:var(--c);flex:none;position:relative;transition:transform .2s}
+  .pe-chev::after{content:'';position:absolute;left:15px;top:17px;width:9px;height:9px;border:solid #fff;border-width:3px 3px 0 0;transform:rotate(-45deg)}
+  .pe-grp:not([open]) .pe-chev{transform:rotate(180deg)}
+  .pe-body{padding:22px 26px 26px;border-top:3px solid var(--c)}
+  .pe-prof{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+  .pe-pimg{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;width:230px}
+  .pe-pimg img{width:100%;display:block}
+  .pe-prof.vid{display:grid;grid-template-columns:1.6fr 1fr;align-items:start}
+  .pe-prof.vid .pe-pimg{width:auto;padding:12px}
+  .pe-iv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .pe-iv b{display:block;color:var(--c);font-size:13.5px;margin-bottom:8px}
+  .pe-iv video{width:100%;border-radius:10px;background:#000;display:block}
+  .pe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pe-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .pe-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,40,80,.1)}
+  .pe-cv{aspect-ratio:4/3;background:var(--bg);position:relative;overflow:hidden}
+  .pe-cv img{width:100%;height:100%;object-fit:cover;display:block}
+  .pe-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:18px}
+  .pe-b{padding:14px 16px 8px;flex:1;display:flex;flex-direction:column}
+  .pe-badge{align-self:flex-end;border:1px solid var(--line);color:var(--c);font-weight:800;font-size:11.5px;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+  .pe-b h4{font-size:16.5px;margin:0 0 6px;line-height:1.35}
+  .pe-b p{color:var(--sub);font-size:13.5px;line-height:1.6;margin:0}
+  .pe-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 16px;padding:12px 0 14px;border-top:1px dashed var(--line)}
+  .pe-more{color:var(--c);font-weight:800;font-size:13.5px}
+  .pe-ask{background:var(--c);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px;text-decoration:none}
+  @media (max-width:980px){.pe-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.pe-grid{gap:10px}.pe-prof.vid{grid-template-columns:1fr}.pe-pimg{width:calc(50% - 7px)}.pe-grp summary,.pe-body{padding:16px}.pe-t b{font-size:18px}.pe-b h4{font-size:14.5px}.pe-b p{font-size:12.5px}.pe-ft{flex-direction:column;align-items:stretch;text-align:center}}
 </style>
 </head>
 <body id="top">
@@ -676,6 +714,7 @@
 <script src="programs-data-jb.js"></script>
 <script src="programs-data-hope.js"></script>
 <script src="programs-data-fun.js"></script>
+<script src="programs-data-parent.js"></script>
 <script src="books-data.js"></script>
 <script>
   // 눈 내리는 효과
@@ -784,7 +823,7 @@
     const DETAIL=window.PROGRAM_DETAIL||{};
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const key=n=>n.replace(/\s*\(Level A\)$/,'');
-    const asset=u=>{u=String(u).split('?')[0]; return /^(jb|hope|fun)\//.test(u)?u:'assets/'+u;};
+    const asset=u=>{u=String(u).split('?')[0]; return /^(jb|hope|fun|parent)\//.test(u)?u:'assets/'+u;};
     // 카드 표지: 데이터에 cover:'경로'가 있으면 그 사진, 없으면 안내 사진 첫 장
     function card(n,a){
       const d=DETAIL[key(n)];
@@ -812,7 +851,7 @@
         <span class="cat">${esc(d.cat)}</span>
         <h3 id="pm-title">${esc(n)}</h3>
         ${d.tag?`<div class="pm-tag">${esc(d.tag)}</div>`:''}
-        ${d.partner?`<div class="partner">교재사 · ${esc(d.partner)}</div>`:''}
+        ${d.partner?`<div class="partner">${esc(d.partnerLabel||'교재사')} · ${esc(d.partner)}</div>`:''}
       </div><div class="pm-body">`);
       parts.push(`<p class="pm-desc">${esc(d.intro||d.desc)}</p>`);
       if(!d.hideMeta && (d.audience||d.size)) parts.push(`<div class="pm-meta">${d.audience?`<div><b>대상</b>${esc(d.audience)}</div>`:''}${d.size?`<div><b>원 규모</b>${esc(d.size)}</div>`:''}</div>`);
@@ -833,6 +872,7 @@
       pm.classList.add('open'); document.body.style.overflow='hidden'; pm.scrollTop=0;
       box.querySelector('.pm-x').focus();
     }
+    window.openProgram=openDetail;   // 교육연수(부모교육) 카드에서도 같은 상세 창을 씁니다
     function closeDetail(){pm.classList.remove('open'); document.body.style.overflow='';}
     list.addEventListener('click',e=>{const c=e.target.closest('.pcard.has'); if(c) openDetail(c.dataset.p);});
     list.addEventListener('keydown',e=>{const c=e.target.closest('.pcard.has'); if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); openDetail(c.dataset.p);}});
@@ -862,6 +902,7 @@
     const KAKAO='https://pf.kakao.com/_VFxdNb/chat';
     const DETAIL=window.PROGRAM_DETAIL||{};
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const PG=window.PARENT_GROUPS||[];
     const NAV=[
       ['programs','교육프로그램','#3C4CA8'],['goods','교구·가방','#ff7a59'],['training','교육연수','#e0a91f'],
       ['events','행사','#c95fe0'],['gifts','선물·주문','#1f8a5b'],['library','자료실','#5d6680']];
@@ -938,9 +979,21 @@
               <ul class="plist2"><li>연수 이름을 입력하세요</li><li>프로그램별 교사 오리엔테이션</li><li>프로그램 설명회</li></ul>
               <div class="acts2">${ask('연수 문의하기')}</div></div>
             <div class="box"><span class="kick">PART 2</span><h3>👪 부모연수</h3><p>학부모님과 함께 배우고 경험하는 부모교육과 부모참여 행사입니다.</p>
-              <ul class="plist2"><li>강사 이름을 입력하세요</li><li>부모교육 · 영아 부모교육 · 아빠 참여 행사</li></ul>
-              <div class="acts2">${ask('부모연수 문의하기')}</div></div>
-          </div></div></section>`,
+              <ul class="plist2">${PG.map(g=>`<li>${g.name.replace(/<\/?em>/g,'')}</li>`).join('')}<li>부모교육 · 영아 부모교육 · 부모참여행사 · 교직원 연수</li></ul>
+              <div class="acts2"><button class="btn btn-gold" type="button" data-pejump>부모연수 프로그램 보기 ↓</button>${ask('부모연수 문의하기')}</div></div>
+          </div></div></section>
+        <section id="pe-sec"><div class="wrap">${head('PART 2','부모연수','강사 이름을 누르면 펼치고 접을 수 있어요. 카드를 누르면 사진·영상·첨부자료를 볼 수 있습니다.')}
+          ${PG.map((g,gi)=>`<details class="pe-grp" open style="--c:${g.c};--bg:${g.bg}">
+            <summary><span class="pe-no">${String(gi+1).padStart(2,'0')}</span><span class="pe-t"><span class="pe-kick">${g.kick}</span><b>${g.name}</b><small>${g.sub}</small></span><span class="pe-chev" aria-hidden="true"></span></summary>
+            <div class="pe-body">
+              ${(g.profiles||g.intro)?`<div class="pe-prof${g.intro?' vid':''}">${(g.profiles||[]).map(([s,a])=>`<a class="pe-pimg" href="${s}" target="_blank" rel="noopener" title="크게 보기"><img src="${s}" alt="${esc(a)}" loading="lazy"></a>`).join('')}${g.intro?`<div class="pe-iv"><b>강사 소개 영상</b><video src="${g.intro}" controls playsinline preload="metadata"></video></div>`:''}</div>`:''}
+              <div class="pe-grid">${g.items.map(n=>{const d=DETAIL[n]||{};return `<article class="pe-card" data-pp="${esc(n)}" tabindex="0" role="button">
+                <div class="pe-cv"><img src="${esc(d.cover||'')}" alt="${esc(n)} 소개 이미지" loading="lazy">${d.yt?'<span class="pe-play">▶</span>':''}</div>
+                <div class="pe-b"><span class="pe-badge">${esc(d.badge||d.cat)}</span><h4>${esc(n)}</h4><p>${esc(d.desc)}</p></div>
+                <div class="pe-ft"><span class="pe-more">자세히 보기 →</span><a class="pe-ask" href="${KAKAO}" target="_blank" rel="noopener">상담하기</a></div></article>`;}).join('')}</div>
+            </div></details>`).join('')}
+          <p class="tip">강사 일정과 진행 방식은 원 상황에 맞춰 상담 후 안내해 드립니다.</p>
+        </div></section>`,
 
       events:()=>hero('FUN EVENTS','우리 원에 오는 행사,<br>아이들의 특별한 하루','그림책과 인형극부터 물놀이와 바운스놀이까지, 우리 원에 맞는 행사를 골라 보세요.')+steps('events')+`
         <section><div class="wrap">${head('EVENT GUIDE',`${EVENT_THEMES.length}가지 테마로 만나는 원내행사`,'테마를 누르면 행사별 사진과 안내를 보실 수 있습니다.')}
@@ -1031,6 +1084,12 @@
       else if(lt){libTab=+lt.dataset.lt; paint('library');}
       else if(lg){libGroup=lg.dataset.lg; paint('library');}
     });
+    // 부모연수 카드: 누르면 상세 창 (상담하기 버튼은 그대로 카카오톡으로)
+    page.addEventListener('click',e=>{
+      if(e.target.closest('[data-pejump]')){document.getElementById('pe-sec').scrollIntoView({behavior:'smooth'}); return;}
+      const c=e.target.closest('.pe-card'); if(c&&!e.target.closest('.pe-ask')&&window.openProgram) window.openProgram(c.dataset.pp);
+    });
+    page.addEventListener('keydown',e=>{const c=e.target.closest('.pe-card'); if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); window.openProgram(c.dataset.pp);}});
     page.addEventListener('click',e=>{
       const j=e.target.closest('[data-jump]'), z=e.target.closest('[data-zoom]'), tp=e.target.closest('[data-btop]');
       if(j){const f=document.getElementById('bp-'+j.dataset.jump); if(f) f.scrollIntoView({behavior:'smooth',block:'start'});}

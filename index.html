@@ -91,7 +91,8 @@
   @keyframes fall{to{transform:translateY(110vh)}}
 
   /* notice */
-  .notice{margin-top:30px;position:relative;z-index:5}
+  .notice{margin-top:30px;margin-bottom:10px;position:relative;z-index:5}
+  .notice .vip{box-shadow:0 0 0 4px rgba(245,200,75,.45),0 24px 50px rgba(21,34,72,.28)}
   .notice-card{background:var(--card);border-radius:var(--radius);box-shadow:0 20px 50px rgba(21,34,72,.15);padding:28px 32px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border:2px solid #f3e2a8}
   .tag{background:#fff1ec;color:var(--coral);font-weight:800;padding:8px 14px;border-radius:12px;font-size:14px;white-space:nowrap;justify-self:start}
   .notice-card h3{font-size:20px;margin-bottom:6px}
@@ -759,6 +760,26 @@
     </div>
   </div>
 
+  <!-- NOTICE: 예정된 연수 배너 (여기 한 곳만 고치면 교육연수 페이지에도 똑같이 나옵니다) -->
+  <div class="wrap notice" id="seminar">
+    <div class="vip">
+      <a class="vip-post" href="training/kinderlog-ot-1210.webp" target="_blank" rel="noopener" title="포스터 크게 보기"><img src="training/kinderlog-ot-1210.webp" alt="킨더로그 AI · AI 지니 OT 초대 포스터"></a>
+      <div class="vip-b">
+        <span class="vip-tag">👑 원장님 · 교사 초청 연수</span>
+        <h3>킨더로그 AI · <em>AI가 도와줄지니 OT</em></h3>
+        <div class="vip-chips"><span>📅 12월 10일(목)</span><span>📍 순천 더혜윰 웨딩컨벤션</span><span>👥 어린이집·유치원 원장님·교사</span></div>
+        <ul class="vip-time">
+          <li><b>10:30~12:00</b>킨더로그 AI 교육설명회 + 첼로공연</li>
+          <li><b>12:00~13:00</b>점심식사 (뷔페)</li>
+          <li><b>13:00~14:30</b>AI가 도와줄지니 OT 1부</li>
+          <li><b>16:30~18:00</b>AI가 도와줄지니 OT 2부</li>
+        </ul>
+        <p class="vip-note">📢 여수 18일 교육은 취소되었습니다. <b>OT교육은 이번이 마지막!</b></p>
+        <div class="vip-acts"><a class="vip-more" href="#/training/tr">자세히 보기</a><a class="vip-go" href="https://naver.me/GZDWHhNR" target="_blank" rel="noopener">참석 신청 →</a><a class="vip-tel" href="sms:010-9220-4179">💬 문자/전화 010-9220-4179</a></div>
+      </div>
+    </div>
+  </div>
+
   <!-- MENU -->
   <section id="menu" style="background:#fff;padding-bottom:20px">
     <div class="wrap">
@@ -798,26 +819,6 @@
     </div>
   </section>
 
-
-  <!-- NOTICE: 예정된 연수 배너 (여기 한 곳만 고치면 교육연수 페이지에도 똑같이 나옵니다) -->
-  <div class="wrap notice" id="seminar">
-    <div class="vip">
-      <a class="vip-post" href="training/kinderlog-ot-1210.webp" target="_blank" rel="noopener" title="포스터 크게 보기"><img src="training/kinderlog-ot-1210.webp" alt="킨더로그 AI · AI 지니 OT 초대 포스터"></a>
-      <div class="vip-b">
-        <span class="vip-tag">👑 원장님 · 교사 초청 연수</span>
-        <h3>킨더로그 AI · <em>AI가 도와줄지니 OT</em></h3>
-        <div class="vip-chips"><span>📅 12월 10일(목)</span><span>📍 순천 더혜윰 웨딩컨벤션</span><span>👥 어린이집·유치원 원장님·교사</span></div>
-        <ul class="vip-time">
-          <li><b>10:30~12:00</b>킨더로그 AI 교육설명회 + 첼로공연</li>
-          <li><b>12:00~13:00</b>점심식사 (뷔페)</li>
-          <li><b>13:00~14:30</b>AI가 도와줄지니 OT 1부</li>
-          <li><b>16:30~18:00</b>AI가 도와줄지니 OT 2부</li>
-        </ul>
-        <p class="vip-note">📢 여수 18일 교육은 취소되었습니다. <b>OT교육은 이번이 마지막!</b></p>
-        <div class="vip-acts"><a class="vip-more" href="#/training/tr">자세히 보기</a><a class="vip-go" href="https://naver.me/GZDWHhNR" target="_blank" rel="noopener">참석 신청 →</a><a class="vip-tel" href="sms:010-9220-4179">💬 문자/전화 010-9220-4179</a></div>
-      </div>
-    </div>
-  </div>
 
   <!-- GREETING · 대표 인사말 -->
   <section class="greet-sec" id="greeting" aria-label="대표 인사말">

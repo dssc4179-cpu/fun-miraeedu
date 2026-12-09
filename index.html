@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FUN 미래교육 | 아이의 배움부터 원의 운영까지</title>
+<title>동심 FUN미래교육 | 아이의 배움부터 원의 운영까지</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&display=swap">
 <style>
   :root{
@@ -23,6 +23,26 @@
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
   .logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:grid;place-items:center;color:var(--gold);font-size:20px}
   .logo-img{height:58px;width:auto}
+  /* 살아 움직이는 로고 — 나뭇잎이 차례로 흔들리고, 아이가 통통 뛰고, 책장이 살랑, 반짝이가 빛나요 */
+  .lmw{display:block;width:73px;height:58px;filter:drop-shadow(0 3px 4px rgba(40,30,80,.12))}
+  .lmw .lm{width:100%;height:100%;overflow:visible}
+  .lm-lf{transform-box:fill-box;transform-origin:50% 100%;animation:lmLeaf 3.2s ease-in-out var(--d) infinite}
+  .lm-kid{transform-box:fill-box;transform-origin:50% 100%;animation:lmKid 3.2s ease-in-out infinite}
+  .lm-pg{transform-box:fill-box;animation:lmPage 3.2s ease-in-out infinite}
+  .lm-pg.l{transform-origin:100% 100%}.lm-pg.r{transform-origin:0% 100%;animation-delay:.15s}
+  .lm-spark{transform-box:fill-box;transform-origin:50% 50%;animation:lmSpark 3.2s ease-in-out infinite}
+  .logo:hover .lm-lf,.logo:hover .lm-kid,.logo:hover .lm-pg,.logo:hover .lm-spark{animation-duration:1.4s}
+  @keyframes lmLeaf{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.08)}50%{transform:rotate(0) scale(1)}75%{transform:rotate(7deg) scale(1.04)}}
+  @keyframes lmKid{0%,100%{transform:translateY(0) scaleY(1)}12%{transform:translateY(0) scaleY(.94)}28%{transform:translateY(-7%) scaleY(1.03)}42%{transform:translateY(0) scaleY(.97)}55%{transform:translateY(0) scaleY(1)}}
+  @keyframes lmPage{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(2deg)}}
+  .lm-pg.r{animation-name:lmPageR}
+  @keyframes lmPageR{0%,100%{transform:rotate(0)}30%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}}
+  @keyframes lmSpark{0%,100%{transform:scale(.2) rotate(0);opacity:0}35%{transform:scale(1.15) rotate(45deg);opacity:1}60%{transform:scale(.8) rotate(90deg);opacity:.85}80%{transform:scale(.2) rotate(135deg);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.lm-lf,.lm-kid,.lm-pg,.lm-spark{animation:none}.lm-spark{opacity:0}}
+  .logo-t{display:flex;flex-direction:column;line-height:1.15}
+  .logo-t b{font-weight:900;font-size:22px}
+  .logo .ds{color:#e0702a;font-weight:900}
+  .logo-t small{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:0}
   .logo .fun{color:#c95fe0;font-weight:900}
   .logo .mirae{color:#3C4CA8;font-weight:900}
   .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s;cursor:pointer;border:0}
@@ -478,6 +498,9 @@
     .tnav a{font-size:12.5px;padding:6px 4px;letter-spacing:-.06em}
     .logo{font-size:16px;gap:4px;white-space:nowrap}
     .logo-img{height:44px}
+    .lmw{width:56px;height:44px}
+    .logo-t small{font-size:11px}
+    .logo-t b{font-size:16px}
     .mgrid{grid-template-columns:1fr;gap:10px}
     .mcard{padding:16px 18px;gap:14px;border-radius:20px}
     .mcard .mic{width:52px;height:52px;font-size:28px;border-radius:14px}
@@ -599,7 +622,21 @@
 
 <header>
   <div class="wrap">
-    <a href="#/" class="logo"><img src="logo-mark.svg" alt="" class="logo-img"><span><span class="fun">FUN</span> <span class="mirae">미래교육</span></span></a>
+    <a href="#/" class="logo" aria-label="동심 FUN미래교육 첫 화면"><span class="logo-img lmw"><svg class="lm" viewBox="40 40 1000 800" aria-hidden="true">
+        <defs><path id="lmleaf" d="M0,-95 C50,-45 65,25 0,95 C-65,25 -50,-45 0,-95Z"/></defs>
+        <g class="lm-pg l"><path fill="#BDBEC0" d="M60,692 C260,605 430,640 543,822 L512,822 C445,712 340,690 250,730Z"/></g>
+        <g class="lm-pg r"><path fill="#BDBEC0" d="M1026,692 C826,605 656,640 543,822 L574,822 C641,712 746,690 876,742Z"/></g>
+        <g class="lm-kid"><ellipse cx="543" cy="486" rx="45" ry="40" fill="#4A2814"/>
+          <path fill="#4A2814" d="M432,420 C405,470 430,525 465,562 C497,612 500,690 482,770 L604,770 C586,690 589,612 621,562 C656,525 681,470 654,420 C643,482 612,545 543,545 C474,545 443,482 432,420Z"/>
+          <g fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="72" text-anchor="middle"><text x="543" y="625">F</text><text x="543" y="692">U</text><text x="543" y="759">N</text></g></g>
+        <g transform="translate(535,148)"><use class="lm-lf" style="--d:0s" href="#lmleaf" fill="#FBB917"/></g>
+        <g transform="translate(408,215) rotate(-52) scale(.72)"><use class="lm-lf" style="--d:.25s" href="#lmleaf" fill="#F2677F"/></g>
+        <g transform="translate(672,215) rotate(52) scale(.72)"><use class="lm-lf" style="--d:.5s" href="#lmleaf" fill="#C9D52A"/></g>
+        <g transform="translate(305,318) rotate(-78) scale(.68)"><use class="lm-lf" style="--d:.75s" href="#lmleaf" fill="#C9D52A"/></g>
+        <g transform="translate(775,318) rotate(78) scale(.68)"><use class="lm-lf" style="--d:1s" href="#lmleaf" fill="#F2677F"/></g>
+        <g transform="translate(540,300) rotate(25) scale(.48)"><use class="lm-lf" style="--d:1.25s" href="#lmleaf" fill="#8DC63F"/></g>
+        <g class="lm-spark"><path fill="#FBB917" d="M860,150 l14,36 36,14 -36,14 -14,36 -14,-36 -36,-14 36,-14z"/></g>
+      </svg></span><span class="logo-t"><b><span class="ds">동심</span> <span class="fun">FUN</span><span class="mirae">미래교육</span></b><small>유아교육 파트너 · 순천</small></span></a>
     <nav class="tnav" aria-label="주요 메뉴">
       <a href="#/programs">교육프로그램</a>
       <a href="#/goods">교구·가방</a>
@@ -621,7 +658,7 @@
     <div class="wrap">
       <div>
         <div class="eyebrow">MERRY CHRISTMAS · FUN EDUCATION</div>
-        <h1><span class="hl">원운영</span>의 든든한 파트너<br>FUN 미래교육</h1>
+        <h1><span class="hl">원운영</span>의 든든한 파트너<br>동심 FUN미래교육</h1>
         <div class="pill">🎄 올 한 해 함께해 주셔서 <b>감사합니다</b> · 따뜻한 연말 보내세요</div>
         <p class="lead">원장님 세미나, 교사교육, 부모교육, 교육행사 등 원 운영 컨설팅!</p>
         <p class="lead2">우리 원의 든든한 파트너</p>
@@ -768,7 +805,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="en">FOLLOW US</div>
-        <h2>FUN 미래교육 소식, 채널에서 받아보세요</h2>
+        <h2>동심 FUN미래교육 소식, 채널에서 받아보세요</h2>
         <p>세미나 안내와 프로그램·행사 소식을 가장 먼저 전해 드립니다.</p>
       </div>
       <div class="follow">
@@ -806,11 +843,11 @@
 
 <footer>
   <div class="wrap">
-    <b>FUN 미래교육</b><br>
+    <b>동심 FUN미래교육</b><br>
     대표: 김현남 · 사업자등록번호: 601-08-61150<br>
     주소: (58018) 전남광주통합특별시 순천시 해룡면 송산2길 22-64<br>
     전화: <a href="tel:061-725-1922">061-725-1922</a> · 이메일: <a href="mailto:khn6234179@hanmail.net">khn6234179@hanmail.net</a><br>
-    © 2026 FUN 미래교육. All rights reserved.
+    © 2026 동심 FUN미래교육. All rights reserved.
   </div>
 </footer>
 
@@ -1361,7 +1398,7 @@
       if(k){
         bookId=k==='books'?(m[2]||null):null;
         paint(k); document.body.classList.add('sub');
-        document.title=(k==='books'?'도서전집':NAV.find(n=>n[0]===k)[1])+' | FUN 미래교육';
+        document.title=(k==='books'?'도서전집':NAV.find(n=>n[0]===k)[1])+' | 동심 FUN미래교육';
         // #/training/tr 이면 원장님·교사연수(PART 1)로 바로 이동
         const bp=bookId?document.getElementById('bpubs'):(k==='training'&&m[2]==='tr'?document.getElementById('tr-sec'):null);
         if(bp){bp.scrollIntoView({behavior:'instant'}); setTimeout(()=>bp.isConnected&&bp.scrollIntoView({behavior:'instant'}),400);} else window.scrollTo({top:0,behavior:'instant'});
@@ -1371,7 +1408,7 @@
         if(document.body.classList.contains('sub')&&t&&!home.contains(t)) return;
         progHome.after(prog); page.innerHTML='';
         document.body.classList.remove('sub');
-        document.title='FUN 미래교육 | 아이의 배움부터 원의 운영까지';
+        document.title='동심 FUN미래교육 | 아이의 배움부터 원의 운영까지';
         if(t) t.scrollIntoView(); else window.scrollTo({top:0,behavior:'instant'});
       }
       document.querySelectorAll('.tnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(k?'#/'+(k==='books'?'goods':k):'#/')&&!(a.closest('.tnav')&&!k)));

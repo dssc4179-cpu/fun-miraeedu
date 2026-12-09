@@ -1,7 +1,7 @@
 // 중부산동심 지사 사이트 자료 (허락 받고 사용) — 2026-12-07
 // 카탈로그 사진은 jb/images, 홍보영상은 jb/assets 에 있어요
 (function () {
-  var NOTE = '샘플과 소개 자료는 FUN 미래교육이 원으로 직접 찾아가 안내해 드립니다. (순천·여수·광양·구례·보성·고흥)';
+  var NOTE = '샘플과 소개 자료는 동심 FUN미래교육이 원으로 직접 찾아가 안내해 드립니다. (순천·여수·광양·구례·보성·고흥)';
   function cat(k, n) {
     var a = ['jb/images/cover-' + k + '.jpg'];
     for (var i = 1; i <= n; i++) a.push('jb/images/cat-' + k + '-' + String(i).padStart(2, '0') + '.jpg');

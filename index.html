@@ -707,7 +707,7 @@
           <li><b>16:30~18:00</b>AI가 도와줄지니 OT 2부</li>
         </ul>
         <p class="vip-note">📢 여수 18일 교육은 취소되었습니다. <b>OT교육은 이번이 마지막!</b></p>
-        <div class="vip-acts"><a class="vip-more" href="training/kinderlog-ot-1210.webp" target="_blank" rel="noopener">자세히 보기</a><a class="vip-go" href="https://naver.me/GZDWHhNR" target="_blank" rel="noopener">참석 신청 →</a><a class="vip-tel" href="sms:010-9220-4179">💬 문자/전화 010-9220-4179</a></div>
+        <div class="vip-acts"><a class="vip-more" href="#/training/tr">자세히 보기</a><a class="vip-go" href="https://naver.me/GZDWHhNR" target="_blank" rel="noopener">참석 신청 →</a><a class="vip-tel" href="sms:010-9220-4179">💬 문자/전화 010-9220-4179</a></div>
       </div>
     </div>
   </div>
@@ -967,7 +967,7 @@
         title:'킨더로그 AI 2026년 전국 설명회<br>〈아이를 이해하는 시선을 넓히다〉',
         quote:['“행정은 AI에게, 선생님의 시선은 아이에게”','킨더로그 · 이노뎁(주)'],
         lead:'AI가 관찰·기록의 초안을 돕고, 선생님이 확인하고 맥락을 더해 아이의 하루를 완성합니다. 한국영유아보육·교육진흥원 · 한국어린이집총연합회 · 이노뎁 3자 업무협약(2026.10.08)으로 함께합니다.',
-        facts:[['일정','2026년 12월 10일(목) · 순천 (전국 11개 지역 11.23~12.18)'],['시간','오전 10:30~12:00 설명회 + 첼로공연 · 12:00~13:00 점심식사'],['대상','어린이집 · 유치원 원장님'],['장소','순천 더혜윰 웨딩컨벤션 · 전남 순천시 순천만길 71 (오천동 389)'],['혜택','보육·교육 정보 공유 · 특별 공연·오찬 · 경품 추첨']],
+        facts:[['일정','2026년 12월 10일(목) · 순천 (전국 11개 지역 11.23~12.18)'],['시간','오전 10:30~12:00 설명회 + 첼로공연'],['대상','어린이집 · 유치원 원장님'],['장소','순천 더혜윰 웨딩컨벤션 · 전남 순천시 순천만길 71 (오천동 389)'],['혜택','보육·교육 정보 공유 · 특별 공연·오찬 · 경품 추첨']],
         hList:'설명회에서 만나보실 기능',
         list:['원본 영상은 원 안에서만 분석되고, <mark>당일 밤 8시에 자동 삭제</mark>됩니다','영상·사진이 알아서 모이고, <mark>AI가 알림장 초안</mark>을 먼저 씁니다','놀이성향 16가지 동물 · 오늘의 감정 날씨 · <mark>활동성·사회성 수치</mark>','<mark>발달 체크 6개 영역</mark>과 원 평가 서류의 뼈대를 AI가'],
         tel:'010-9220-4179',
@@ -1166,8 +1166,9 @@
         bookId=k==='books'?(m[2]||null):null;
         paint(k); document.body.classList.add('sub');
         document.title=(k==='books'?'도서전집':NAV.find(n=>n[0]===k)[1])+' | FUN 미래교육';
-        const bp=bookId&&document.getElementById('bpubs');
-        if(bp) bp.scrollIntoView({behavior:'instant'}); else window.scrollTo({top:0,behavior:'instant'});
+        // #/training/tr 이면 원장님·교사연수(PART 1)로 바로 이동
+        const bp=bookId?document.getElementById('bpubs'):(k==='training'&&m[2]==='tr'?document.getElementById('tr-sec'):null);
+        if(bp){bp.scrollIntoView({behavior:'instant'}); setTimeout(()=>bp.isConnected&&bp.scrollIntoView({behavior:'instant'}),400);} else window.scrollTo({top:0,behavior:'instant'});
       } else {
         const t=h.length>1&&!h.startsWith('#/')?document.querySelector(h):null;
         // #contact 처럼 영역 페이지에서도 보이는 곳이면 그대로 두고, 첫 화면 안의 곳이면 첫 화면으로 돌아갑니다

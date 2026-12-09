@@ -384,13 +384,18 @@
   .mcard b{font-size:20px;font-weight:900;letter-spacing:-.03em}
   .mcard small{color:var(--sub);font-size:14.5px}
   .mcard i{font-style:normal;color:var(--sub);font-size:20px}
-  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:26px}
-  .acard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 10px 20px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .agrid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:22px}
+  .acard{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px 14px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px}
   .acard:hover{border-color:var(--gold);box-shadow:0 12px 28px rgba(21,34,72,.1);transform:translateY(-3px)}
-  .acard .ai{font-size:40px;line-height:1.1;margin-bottom:8px}
-  .acard b{font-size:16px;font-weight:800;letter-spacing:-.02em}
-  .acard small{color:var(--sub);font-size:13px}
-  .acard .new{position:absolute;top:10px;right:10px;background:var(--coral);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px}
+  .acard .ai{font-size:30px;line-height:1.1;margin-bottom:4px}
+  .acard b{font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.3;word-break:keep-all}
+  .acard small{color:var(--sub);font-size:12px;font-weight:700}
+  .acard.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 12px 26px rgba(21,34,72,.25)}
+  .acard.on small{color:#c9d2f0}
+  .acard.all .ai{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff3cf;font-size:24px}
+  .apick{text-align:center;color:var(--sub);font-weight:700;margin:4px 0 10px}
+  @media(max-width:1100px) and (min-width:761px){.agrid{grid-template-columns:repeat(5,1fr)}}
+  .acard .new{position:absolute;top:6px;right:6px;background:var(--coral);color:#fff;font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px}
   .alist-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
   .alist-head h3{font-size:22px;margin:0}
   .alist-head h3 small{color:var(--sub);font-weight:600;font-size:15px;margin-left:4px}
@@ -1010,22 +1015,23 @@
           +(ro?`<div class="center" style="margin-top:14px"><button class="btn btn-line" type="button" data-other="${other}">${other==='kids'?'유아':'영아'} 프로그램에서 ${ro}개 더 보기 →</button></div>`:'');
         return;
       }
-      if(filter===null){
-        // 영역 카드: 누르면 그 영역 프로그램만 보여 줍니다
-        chips.innerHTML=`<div class="agrid">`+areas.map(a=>`<button class="acard" type="button" data-a="${a.area}"><span class="ai">${a.icon}</span><b>${a.area}</b><small>${a.items.length}개 프로그램</small>${a.isNew?'<span class="new">NEW</span>':''}</button>`).join('')+`<a class="acard" href="#/goods"><span class="ai">🎒</span><b>교구 · 가방</b><small>신학기 준비물 보기</small></a></div>
-          <div class="center" style="margin-bottom:10px"><button class="btn btn-line" type="button" data-a="전체">전체 프로그램 보기 →</button></div>`;
-        list.innerHTML='';
-        return;
-      }
-      const a=areas.find(x=>x.area===filter);
-      const title=filter==='전체'?`전체 프로그램 <small>${total(group)}종</small>`:`${a.icon} ${a.area} <small>${a.items.length}종</small>`;
-      chips.innerHTML=`<div class="alist-head"><button class="back" type="button" data-back>← 영역 다시 고르기</button><h3>${title}</h3></div>`;
+      // 영역 카드는 늘 위에 보이고, 고른 영역은 진하게 표시돼요
+      const a=filter&&filter!=='전체'?areas.find(x=>x.area===filter):null;
+      if(filter&&filter!=='전체'&&!a) filter=null;
+      chips.innerHTML=`<div class="agrid">`
+        +`<button class="acard all${filter==='전체'?' on':''}" type="button" data-a="전체"><span class="ai">⭐</span><b>전체</b><small>${total(group)}종</small></button>`
+        +areas.map(x=>`<button class="acard${filter===x.area?' on':''}" type="button" data-a="${x.area}"><span class="ai">${x.icon}</span><b>${x.area}</b><small>${x.items.length}종</small>${x.isNew?'<span class="new">NEW</span>':''}</button>`).join('')
+        +`<a class="acard" href="#/goods"><span class="ai">🎒</span><b>교구 · 가방</b><small>신학기 준비물</small></a></div>`
+        +(filter===null?`<p class="apick">👆 영역을 누르면 프로그램이 아래에 나와요</p>`
+          :`<div class="alist-head" id="alist-head"><h3>${filter==='전체'?`전체 프로그램 <small>${total(group)}종</small>`:`${a.icon} ${a.area} 프로그램 <small>${a.items.length}종</small>`}</h3></div>`);
+      if(filter===null){ list.innerHTML=''; return; }
       list.innerHTML=filter==='전체'?areas.map(areaBlock).join(''):`<div class="pgrid cov">${a.items.map(n=>card(n,a)).join('')}</div>`;
     }
     const progTop=()=>document.getElementById('programs').scrollIntoView({behavior:'smooth',block:'start'});
     chips.addEventListener('click',e=>{
-      if(e.target.closest('[data-back]')){filter=null; render(); progTop(); return;}
-      const b=e.target.closest('[data-a]'); if(!b) return; filter=b.dataset.a; render(); progTop();
+      const b=e.target.closest('[data-a]'); if(!b) return; filter=b.dataset.a; render();
+      // 휴대폰은 영역 카드가 길어서 프로그램 제목으로 내려 줘요
+      if(innerWidth<760){const h=document.getElementById('alist-head'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'});}
     });
 
     // ── 프로그램 상세 보기 ──

@@ -1180,7 +1180,7 @@
     // 행사자료 파일 — '행사 이름':'files/events/파일이름'  (행사 이름은 행사 목록과 똑같이)
     const EVENT_FILES={
     };
-    let evLibTheme=0, libQ='';
+    let evLibTheme=0, libQ='', libArea=0;
     let evTheme=0, libTab=0, libGroup='kids', bookId=null, curBook=null;
     const bsrc=p=>window.BOOKS.base+'p'+String(p).padStart(2,'0')+'.webp';
 
@@ -1312,11 +1312,18 @@
         const none='<div class="soon lib-none" hidden>찾는 자료가 없습니다. 다른 이름으로 검색해 보세요.</div>';
         let body;
         if(libTab===0){
-          const rowsOf=g=>{const seen=new Set(), rows=[]; PROGRAMS[g].forEach(a=>a.items.forEach(n=>{const k=n.replace(/\s*\(Level A\)$/,''); if(seen.has(k))return; seen.add(k); rows.push([a.area,n,(DETAIL[k]||{}).partner]);})); return rows;};
+          const AC=['#3b6fd8','#1f8f6b','#d9512c','#c2416b','#6c4fd8','#c27a12','#0f8383','#9b3aa8','#2f8a4e','#b0402f','#1f7a99','#d4568f','#5f8a1c','#7a5a2e','#e0702a','#4a6fbf','#8a5cc2','#2f6fd6','#b8417a'];
           const cnt=g=>new Set(PROGRAMS[g].flatMap(a=>a.items)).size;
+          const areas=PROGRAMS[libGroup], A=areas[libArea]||areas[0], ac=i=>AC[i%AC.length], ai=areas.indexOf(A);
+          const uniq=a=>[...new Set(a.items)];
           body=`<h3 style="margin-top:0">📚 2027 연간계획안 내려받기 📥</h3>${srch('프로그램 이름 검색 (예: 메타, 영어, 과학)')}
-            <div class="seg" id="lib-seg"><button type="button" data-lg="baby" class="${libGroup==='baby'?'on':''}">영아반<small>만 0~2세 · ${cnt('baby')}종</small></button><button type="button" data-lg="kids" class="${libGroup==='kids'?'on':''}">유아반<small>만 3~5세 · ${cnt('kids')}종</small></button></div>
-            <div class="files lib-files" data-cur="${libGroup}">${['baby','kids'].flatMap(g=>rowsOf(g).map(([ar,n,p])=>`<div class="file" data-grp="${g}"><small>${g==='baby'?'영아반 · ':''}${esc(ar)}${p?' · '+esc(p):''}</small><b>${esc(n)}</b><span>계획안 준비 중</span></div>`)).join('')}</div>${none}
+            <p class="lib-lbl">반 고르기</p>
+            <div class="seg" id="lib-seg"><button type="button" data-lg="kids" class="${libGroup==='kids'?'on':''}">유아반<small>만 3~5세 · ${cnt('kids')}종</small></button><button type="button" data-lg="baby" class="${libGroup==='baby'?'on':''}">영아반<small>만 0~2세 · ${cnt('baby')}종</small></button></div>
+            <p class="lib-lbl">영역 고르기</p>
+            <div class="lib-themes" id="lib-et">${areas.map((a,i)=>`<button type="button" data-la="${i}" style="--tc:${ac(i)}" class="${a===A?'on':''}"><i>${a.icon}</i>${esc(a.area)}<small>${uniq(a).length}</small></button>`).join('')}</div>
+            <div class="lib-cur" id="lib-cur" style="--tc:${ac(ai)}" data-def="${A.icon} ${esc(A.area)} 연간계획안 · ${uniq(A).length}개">${A.icon} ${esc(A.area)} 연간계획안 · ${uniq(A).length}개</div>
+            <div class="files lib-files" data-cur="${libGroup}|${ai}">${['kids','baby'].flatMap(g=>PROGRAMS[g].flatMap((a,i)=>uniq(a).map(n=>{const k=n.replace(/s*(Level A)$/,''), p=(DETAIL[k]||{}).partner;
+              return `<div class="file evf" data-grp="${g}|${i}" style="--tc:${ac(i)}"><small>${a.icon} ${g==='baby'?'영아반':'유아반'} · ${esc(a.area)}${p?' · '+esc(p):''}</small><b>${esc(n)}</b><span>계획안 준비 중</span></div>`;}))).join('')}</div>${none}
             <p class="tip">한글 파일은 한컴오피스(또는 무료 한컴오피스 뷰어)에서 열립니다. 용량이 큰 파일은 와이파이에서 받아 주세요.<br>자료 구성은 출판사 사정에 따라 일부 바뀔 수 있습니다.</p>`;
         } else if(libTab===2){
           const T=EVENT_THEMES[evLibTheme]||EVENT_THEMES[0];
@@ -1383,7 +1390,8 @@
       const ev=e.target.closest('[data-ev]'), lt=e.target.closest('[data-lt]'), lg=e.target.closest('[data-lg]');
       if(ev){evTheme=+ev.dataset.ev; paint('events');}
       else if(lt){libTab=+lt.dataset.lt; libQ=''; paint('library'); libFilter();}
-      else if(lg){libGroup=lg.dataset.lg; paint('library'); libFilter();}
+      else if(lg){libGroup=lg.dataset.lg; libArea=0; paint('library'); libFilter();}
+      else if(e.target.closest('[data-la]')){libArea=+e.target.closest('[data-la]').dataset.la; paint('library'); libFilter();}
       else if(e.target.closest('[data-et]')){evLibTheme=+e.target.closest('[data-et]').dataset.et; paint('library'); libFilter();}
     });
     // 부모연수 카드: 누르면 상세 창 (상담하기 버튼은 그대로 카카오톡으로)

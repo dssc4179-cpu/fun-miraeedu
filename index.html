@@ -195,6 +195,11 @@
   .file{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:2px}
   .file small{color:var(--sub);font-size:12.5px;font-weight:600}
   .file b{font-size:15.5px}
+  .file[hidden]{display:none}
+  .file .dl{margin-top:8px;align-self:flex-start;font-size:13px;font-weight:800;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px}
+  .lsearch{margin:6px 0 16px;max-width:none}
+  .lib-themes{margin-bottom:14px}
+  .dim{opacity:.45}
   .file span{margin-top:8px;align-self:flex-start;font-size:13px;font-weight:800;background:#f1f3f9;color:var(--sub);border-radius:999px;padding:4px 12px}
   .tip{color:var(--sub);font-size:13.5px;margin-top:16px}
   @media(max-width:860px){
@@ -1163,6 +1168,10 @@
        desc:'수료와 졸업을 기념하는 아크릴 액자와 새로운 여행을 시작하는 미니 캐리어를 담은 선물 세트입니다. 수료식과 졸업식 선물로 좋습니다.',
        items:['아크릴 수료액자 1개 (약 가로 13 x 세로 19cm)','액자 케이스 1개','미니 캐리어 1개 (약 가로 30.5 x 세로 30 x 높이 13.5cm)','꾸미기 스티커 1세트'],
        note:'액자 케이스 색상과 꾸미기 스티커는 랜덤 발송입니다.'}];
+    // 행사자료 파일 — '행사 이름':'files/events/파일이름'  (행사 이름은 행사 목록과 똑같이)
+    const EVENT_FILES={
+    };
+    let evLibTheme=0, libQ='';
     let evTheme=0, libTab=0, libGroup='kids', bookId=null, curBook=null;
     const bsrc=p=>window.BOOKS.base+'p'+String(p).padStart(2,'0')+'.webp';
 
@@ -1288,16 +1297,25 @@
         </div></section>`,
 
       library:()=>{
-        const tabs=[['📘','2027 프로그램 연간계획안'],['📂','교육자료 내려받기'],['📰','유아교육 동향']];
+        const tabs=[['📘','2027 프로그램 연간계획안'],['📂','교육자료 내려받기'],['🎉','행사자료 내려받기']];
+        const srch=(ph)=>`<label class="psearch lsearch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <input id="lsq" type="search" placeholder="${ph}" aria-label="자료 검색" autocomplete="off" value="${esc(libQ)}"></label>`;
+        const none='<div class="soon lib-none" hidden>찾는 자료가 없습니다. 다른 이름으로 검색해 보세요.</div>';
         let body;
         if(libTab===0){
-          const seen=new Set(), rows=[];
-          PROGRAMS[libGroup].forEach(a=>a.items.forEach(n=>{const k=n.replace(/\s*\(Level A\)$/,''); if(seen.has(k))return; seen.add(k); rows.push([a.area,n,(DETAIL[k]||{}).partner]);}));
+          const rowsOf=g=>{const seen=new Set(), rows=[]; PROGRAMS[g].forEach(a=>a.items.forEach(n=>{const k=n.replace(/\s*\(Level A\)$/,''); if(seen.has(k))return; seen.add(k); rows.push([a.area,n,(DETAIL[k]||{}).partner]);})); return rows;};
           const cnt=g=>new Set(PROGRAMS[g].flatMap(a=>a.items)).size;
-          body=`<h3 style="margin-top:0">📚 2027 연간계획안 내려받기 📥</h3>
+          body=`<h3 style="margin-top:0">📚 2027 연간계획안 내려받기 📥</h3>${srch('프로그램 이름 검색 (예: 메타, 영어, 과학)')}
             <div class="seg" id="lib-seg"><button type="button" data-lg="baby" class="${libGroup==='baby'?'on':''}">영아반<small>만 0~2세 · ${cnt('baby')}종</small></button><button type="button" data-lg="kids" class="${libGroup==='kids'?'on':''}">유아반<small>만 3~5세 · ${cnt('kids')}종</small></button></div>
-            <div class="files">${rows.map(([ar,n,p])=>`<div class="file"><small>${esc(ar)}${p?' · '+esc(p):''}</small><b>${esc(n)}</b><span>계획안 준비 중</span></div>`).join('')}</div>
+            <div class="files lib-files" data-cur="${libGroup}">${['baby','kids'].flatMap(g=>rowsOf(g).map(([ar,n,p])=>`<div class="file" data-grp="${g}"><small>${g==='baby'?'영아반 · ':''}${esc(ar)}${p?' · '+esc(p):''}</small><b>${esc(n)}</b><span>계획안 준비 중</span></div>`)).join('')}</div>${none}
             <p class="tip">한글 파일은 한컴오피스(또는 무료 한컴오피스 뷰어)에서 열립니다. 용량이 큰 파일은 와이파이에서 받아 주세요.<br>자료 구성은 출판사 사정에 따라 일부 바뀔 수 있습니다.</p>`;
+        } else if(libTab===2){
+          const T=EVENT_THEMES[evLibTheme]||EVENT_THEMES[0];
+          body=`<h3 style="margin-top:0">🎉 행사자료 내려받기 📥</h3>${srch('행사 이름 검색 (예: 안전, 로봇, 인형극)')}
+            <div class="themes lib-themes" id="lib-et">${EVENT_THEMES.map((t,i)=>`<button type="button" data-et="${i}" class="${i===evLibTheme?'on':''}">${t[0]}<small>${EVENTS.filter(e=>e.k===t[2]).length}</small></button>`).join('')}</div>
+            <div class="files lib-files" data-cur="${T[2]}">${EVENTS.map(e=>{const th=EVENT_THEMES.find(t=>t[2]===e.k)||[], f=EVENT_FILES[e.t];
+              return `<div class="file" data-grp="${e.k}"><small>${esc(th[0]||'')}${e.s?' · '+esc(e.s):''}</small><b>${esc(e.t)}</b>${f?`<a class="dl" href="${f}" download>📥 자료 받기</a>`:'<span>자료 준비 중</span>'}</div>`;}).join('')}</div>${none}
+            <p class="tip">행사 안내문·활동지·가정통신문 등 행사 자료를 테마별로 올려 드립니다. 필요한 자료가 없으면 담당자에게 문의해 주세요.</p>`;
         } else body=`<h3 style="margin-top:0">${tabs[libTab][0]} ${tabs[libTab][1]}</h3><div class="soon">자료 준비 중 · 곧 이곳에 올라옵니다</div>`;
         return hero('RESOURCES','자료실','자료는 비밀번호 입력 후 내려받을 수 있습니다.<br>비밀번호는 담당자 또는 061-725-1922로 문의해 주세요.')+steps('library')+`
           <section><div class="wrap"><div class="ltabs" id="lib-tabs">${tabs.map((t,i)=>`<button type="button" data-lt="${i}" class="${i===libTab?'on':''}"><span>${t[0]}</span>${t[1]}</button>`).join('')}</div>
@@ -1318,6 +1336,7 @@
       page.innerHTML=PAGES[k]();
       const slot=document.getElementById('pslot'); if(slot) slot.replaceWith(prog);
       addSnow();
+      if(k==='library') libFilter();
     }
     function route(){
       const h=location.hash, m=h.match(/^#\/(\w+)(?:\/([\w-]+))?/), k=m&&PAGES[m[1]]?m[1]:null;
@@ -1339,11 +1358,21 @@
       }
       document.querySelectorAll('.tnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(k?'#/'+(k==='books'?'goods':k):'#/')&&!(a.closest('.tnav')&&!k)));
     }
+    // 자료실 검색 — 검색어가 있으면 반·테마와 관계없이 전체에서 찾아요
+    function libFilter(){
+      const box=page.querySelector('.lib-files'); if(!box) return;
+      const q=libQ.toLowerCase().replace(/\s+/g,''), cur=box.dataset.cur; let n=0;
+      box.querySelectorAll('.file').forEach(f=>{const ok=q?f.textContent.toLowerCase().replace(/\s+/g,'').includes(q):f.dataset.grp===cur; f.hidden=!ok; if(ok) n++;});
+      const no=page.querySelector('.lib-none'); if(no) no.hidden=n>0;
+      page.querySelectorAll('#lib-seg,#lib-et').forEach(x=>x.classList.toggle('dim',!!q));
+    }
+    page.addEventListener('input',e=>{ if(e.target.id==='lsq'){libQ=e.target.value; libFilter();} });
     page.addEventListener('click',e=>{
       const ev=e.target.closest('[data-ev]'), lt=e.target.closest('[data-lt]'), lg=e.target.closest('[data-lg]');
       if(ev){evTheme=+ev.dataset.ev; paint('events');}
-      else if(lt){libTab=+lt.dataset.lt; paint('library');}
-      else if(lg){libGroup=lg.dataset.lg; paint('library');}
+      else if(lt){libTab=+lt.dataset.lt; libQ=''; paint('library'); libFilter();}
+      else if(lg){libGroup=lg.dataset.lg; paint('library'); libFilter();}
+      else if(e.target.closest('[data-et]')){evLibTheme=+e.target.closest('[data-et]').dataset.et; paint('library'); libFilter();}
     });
     // 부모연수 카드: 누르면 상세 창 (상담하기 버튼은 그대로 카카오톡으로)
     page.addEventListener('click',e=>{

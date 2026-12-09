@@ -103,6 +103,38 @@
 
   /* sections */
   section{padding:80px 0}
+  .ct-box{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;padding:44px;border-radius:30px;background:linear-gradient(160deg,#fff7e2,#fffdf6 55%,#fff);border:1px solid #f1dfb0;box-shadow:0 24px 60px rgba(21,34,72,.08)}
+  .ct-eye{font-weight:800;font-size:14px;letter-spacing:.14em;color:#8a5a00}.ct-eye.g{color:#4f8a6e}
+  .ct-left h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 10px;color:var(--navy);letter-spacing:-.03em}
+  .ct-sub{color:var(--sub);margin:0 0 22px}
+  .ct-kakao{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;background:#fee500;color:#3a1d1d;font-weight:800;box-shadow:0 10px 22px rgba(254,229,0,.35);margin-bottom:22px}
+  .ct-kakao:hover{filter:brightness(.97)}
+  .ct-phones{display:grid;gap:12px}
+  .ct-phones a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 22px;background:#fff;border-radius:16px;border-left:5px solid var(--pc);box-shadow:0 8px 20px rgba(21,34,72,.07);transition:transform .15s}
+  .ct-phones a:hover{transform:translateX(4px)}
+  .ct-phones small{font-size:13px;color:var(--sub);font-weight:800}.ct-phones b{font-size:18px;color:var(--navy)}
+  .ct-phones span>small:only-child{font-size:18px;color:var(--navy)}
+  .ct-phones em{font-style:normal;font-weight:900;font-size:clamp(18px,2.2vw,24px);color:var(--pc);white-space:nowrap}
+  .ct-addr{margin-top:18px;font-size:14px;color:var(--sub)}.ct-addr a{text-decoration:underline}
+  .ct-form{background:#fff;border-radius:24px;padding:34px;box-shadow:0 14px 40px rgba(21,34,72,.08)}
+  .ct-form h3{font-size:28px;margin:6px 0 6px;color:var(--navy)}
+  .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .ct-form label{display:flex;flex-direction:column;gap:9px;font-weight:800;color:var(--navy);font-size:15px}
+  .ct-form label i{color:#d9512c;font-style:normal}
+  .ct-form input:not([type=checkbox]),.ct-form select,.ct-form textarea{font:inherit;font-weight:500;font-size:16px;padding:14px 18px;border:1.5px solid #dfe3ec;border-radius:14px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+  .ct-form input:focus,.ct-form select:focus,.ct-form textarea:focus{outline:none;border-color:#4f8a6e;box-shadow:0 0 0 4px rgba(79,138,110,.15)}
+  .ct-lbl{font-weight:800;color:var(--navy);margin:22px 0 12px;font-size:15px}
+  .ct-chks{display:flex;flex-wrap:wrap;gap:10px}
+  .ct-chks label{flex-direction:row;align-items:center;gap:10px;padding:11px 20px;border:1.5px solid #dfe3ec;border-radius:999px;font-weight:600;cursor:pointer}
+  .ct-chks input{width:20px;height:20px;accent-color:#4f8a6e;margin:0}
+  .ct-chks label:has(input:checked){border-color:#4f8a6e;background:#eef6f1}
+  .ct-full{margin-top:22px}
+  .ct-form textarea{resize:vertical;min-height:130px}
+  .ct-send{width:100%;margin-top:22px;padding:17px;border:0;border-radius:999px;background:#4f8a6e;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 12px 26px rgba(79,138,110,.3)}
+  .ct-send:hover{background:#447a60}
+  .ct-msg{margin:14px 0 0;padding:12px 16px;border-radius:12px;font-weight:700;white-space:pre-line}.ct-msg.ok{background:#eef6f1;color:#2f6a52}.ct-msg.bad{background:#fdecea;color:#b3261e}
+  .ct-note{font-size:13px;color:var(--sub);margin:12px 0 0;text-align:center}
+  @media(max-width:900px){.ct-box{grid-template-columns:1fr;padding:22px;gap:28px}.ct-form{padding:22px}.ct-grid{grid-template-columns:1fr}}
   .greet-sec{background:linear-gradient(#fff5e6,#fff);padding:84px 0}
   .greet{max-width:860px}
   .g-eye{font-weight:700;font-size:14px;letter-spacing:.14em;color:#a66a00}
@@ -665,7 +697,7 @@
       <a href="#/gifts">선물·주문</a>
       <a href="#/library">자료실</a>
     </nav>
-    <a href="#contact" class="btn btn-green">💬 상담 문의</a>
+    <a href="#/contact" class="btn btn-green">💬 상담 문의</a>
   </div>
 </header>
 
@@ -684,7 +716,7 @@
         <p class="lead2">우리 원의 든든한 파트너</p>
         <div class="cta">
           <a href="#/programs" class="btn btn-gold">교육프로그램 보기 →</a>
-          <a href="#contact" class="btn btn-ghost">상담 문의</a>
+          <a href="#/contact" class="btn btn-ghost">상담 문의</a>
         </div>
       </div>
       <div class="scene" aria-hidden="true">
@@ -1112,7 +1144,7 @@
       <path d="M0 50 Q150 22 320 44 T640 40 T960 46 T1200 34 V70 H0Z" fill="#dfe6f5" opacity=".55"/>
       <path d="M0 58 Q200 38 420 54 T820 52 T1200 48 V70 H0Z" fill="#f6f7fb"/></svg>`;
     // 영역 화면 오른쪽 그림 — [큰 그림, 작은 그림 2개] (assets/hero/)
-    const HERO_ART={programs:['i5','i0','i4'],goods:['i14','i15','i3'],training:['i11','i0','i5'],events:['i6','i1','i9'],gifts:['i7','i6','i14'],library:['i10','i5','i3']};
+    const HERO_ART={programs:['i5','i0','i4'],contact:['i8','i7','i6'],goods:['i14','i15','i3'],training:['i11','i0','i5'],events:['i6','i1','i9'],gifts:['i7','i6','i14'],library:['i10','i5','i3']};
     let heroKey='';
     const heroArt=k=>{const a=HERO_ART[k]; if(!a) return ''; const im=n=>`<img src="assets/hero/${n}.webp" alt="">`;
       return `<div class="sart" aria-hidden="true"><div class="sico">${im(a[0])}</div><span class="sm s1">${im(a[1])}</span><span class="sm s2">${im(a[2])}</span></div>`;};
@@ -1267,7 +1299,39 @@
         {name:'아이스타 원복',sub:'원복 사이트 바로가기',href:'https://istarhi.com/'}]},
       {icon:'🎒',title:'가방',desc:'가방 자료는 추후 이곳에 올릴 예정입니다.',c:'#e0b13a',bg:'#fdf8e8',links:[]}
     ];
-    const PAGES={      programs:()=>hero('PROGRAMS · 2027','교육프로그램',`유아·영아 ${areaCnt}개 영역 ${uniq.size}종 프로그램의 활동과 교재 구성을 비교하고 안내 자료를 펼쳐 보세요.`)+steps('programs')+'<div id="pslot"></div>',
+    // 상담 문의 페이지 — 신청서는 문자(휴대폰) 또는 카카오톡(PC)으로 보내요
+    const CT_TO='010-9220-4179';
+    const CT_PH=[['대표','김현남','010-9220-4179','#4f8a6e'],['실장','김세아','010-4949-5078','#d9663f'],['팀장','박규현','010-2726-4179','#3C4CA8'],['사무실','','061-725-1922','#8a5cc2']];
+    const CT_FIELDS=['교육프로그램','교구 · 가방','교육연수','행사','선물·주문','기타'];
+    const PAGES={
+      contact:()=>hero('CONTACT','상담 문의','남겨 주시면 확인 후 담당자가 연락드립니다.')+`
+        <section><div class="wrap"><div class="ct-box">
+          <div class="ct-left">
+            <div class="ct-eye">바로 연락하기</div>
+            <h2>전화 · 카카오톡</h2>
+            <p class="ct-sub">휴대폰에서는 번호를 누르면 바로 전화가 연결됩니다.</p>
+            <a class="ct-kakao" href="${KAKAO}" target="_blank" rel="noopener">💬 카카오톡 채널 상담</a>
+            <div class="ct-phones">${CT_PH.map(([r,n,t,c])=>`<a href="tel:${t}" style="--pc:${c}"><span><small>${r}</small>${n?` <b>${n}</b>`:''}</span><em>${t}</em></a>`).join('')}</div>
+            <p class="ct-addr">전남 순천시 해룡면 송산2길 22-64 · <a href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%ED%95%B4%EB%A3%A1%EB%A9%B4%20%EC%86%A1%EC%82%B02%EA%B8%B8%2022-64" target="_blank" rel="noopener">지도 보기</a></p>
+          </div>
+          <form class="ct-form" id="ct-form" novalidate>
+            <div class="ct-eye g">REQUEST</div>
+            <h3>상담 신청서</h3>
+            <p class="ct-sub">남겨 주시면 확인 후 연락드립니다.</p>
+            <div class="ct-grid">
+              <label>원 이름<input name="원 이름" placeholder="예: ○○유치원"></label>
+              <label>성함<input name="성함" placeholder="예: 홍길동 원장"></label>
+              <label><span>연락처 <i>*</i></span><input name="연락처" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" required></label>
+              <label>연락 편한 시간<select name="연락 편한 시간"><option>언제든 괜찮아요</option><option>오전 (9시~12시)</option><option>오후 (1시~6시)</option><option>저녁 (6시 이후)</option></select></label>
+            </div>
+            <div class="ct-lbl">관심 분야 (여러 개 선택 가능)</div>
+            <div class="ct-chks">${CT_FIELDS.map(f=>`<label><input type="checkbox" name="관심 분야" value="${f}"><span>${f}</span></label>`).join('')}</div>
+            <label class="ct-full">문의 내용<textarea name="문의 내용" rows="5" placeholder="궁금하신 내용을 편하게 적어 주세요."></textarea></label>
+            <button type="submit" class="ct-send">상담 신청하기</button>
+            <p class="ct-msg" id="ct-msg" hidden></p>
+            <p class="ct-note">휴대폰에서는 문자 앱이, 컴퓨터에서는 카카오톡 채널이 열립니다. 내용이 담긴 채로 보내기만 누르시면 됩니다.</p>
+          </form>
+        </div></div></section>`,      programs:()=>hero('PROGRAMS · 2027','교육프로그램',`유아·영아 ${areaCnt}개 영역 ${uniq.size}종 프로그램의 활동과 교재 구성을 비교하고 안내 자료를 펼쳐 보세요.`)+steps('programs')+'<div id="pslot"></div>',
 
       goods:()=>hero('GOODS · 2027 신학기','교구 · 가방','신학기 준비물을 한 곳에서 상담하고, 원 일정에 맞춰 받으세요.')+steps('goods')+`
         <section><div class="wrap">${head('ITEMS','신학기 준비를 한 번에','디자인, 수량, 납품 시기는 원과 협의해 맞춥니다.')}
@@ -1429,12 +1493,24 @@
       addSnow();
       if(k==='library') libFilter();
     }
+    page.addEventListener('submit',e=>{
+      if(e.target.id!=='ct-form') return; e.preventDefault();
+      const f=e.target, msg=f.querySelector('#ct-msg'), tel=f.elements['연락처'];
+      if(!tel.value.trim()){msg.hidden=false; msg.className='ct-msg bad'; msg.textContent='연락처를 적어 주세요.'; tel.focus(); return;}
+      const v=n=>(f.elements[n].value||'').trim();
+      const picks=[...f.querySelectorAll('[name="관심 분야"]:checked')].map(c=>c.value).join(', ');
+      const text=['[동심 FUN미래교육 상담 신청]','원 이름: '+(v('원 이름')||'-'),'성함: '+(v('성함')||'-'),'연락처: '+v('연락처'),'연락 편한 시간: '+v('연락 편한 시간'),'관심 분야: '+(picks||'-'),'문의 내용: '+(v('문의 내용')||'-')].join('\n');
+      const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      msg.hidden=false; msg.className='ct-msg ok';
+      if(mobile){ msg.textContent='문자 앱이 열립니다. 보내기를 눌러 주세요.'; location.href='sms:'+CT_TO+(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(text); }
+      else { (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>{msg.textContent='신청 내용을 복사했어요. 열리는 카카오톡 채팅창에 붙여넣기(Ctrl+V) 후 보내 주세요.';},()=>{msg.textContent='카카오톡 채팅창에 아래 내용을 보내 주세요:\n'+text;}); window.open(KAKAO,'_blank','noopener'); }
+    });
     function route(){
       const h=location.hash, m=h.match(/^#\/(\w+)(?:\/([\w-]+))?/), k=m&&PAGES[m[1]]?m[1]:null;
       if(k){
         bookId=k==='books'?(m[2]||null):null;
         paint(k); document.body.classList.add('sub');
-        document.title=(k==='books'?'도서전집':NAV.find(n=>n[0]===k)[1])+' | 동심 FUN미래교육';
+        document.title=(k==='books'?'도서전집':k==='contact'?'상담 문의':NAV.find(n=>n[0]===k)[1])+' | 동심 FUN미래교육';
         // #/training/tr 이면 원장님·교사연수(PART 1)로 바로 이동
         const bp=bookId?document.getElementById('bpubs'):(k==='training'&&m[2]==='tr'?document.getElementById('tr-sec'):null);
         if(bp){bp.scrollIntoView({behavior:'instant'}); setTimeout(()=>bp.isConnected&&bp.scrollIntoView({behavior:'instant'}),400);} else window.scrollTo({top:0,behavior:'instant'});

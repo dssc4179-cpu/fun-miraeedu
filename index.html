@@ -468,6 +468,42 @@
   .vip-more{background:#fff;color:#1a1f4d}
   .vip-tel{border:2px solid #fff;color:#fff;padding:8px 18px}
   @media (max-width:820px){.vip{grid-template-columns:1fr;padding:20px;gap:18px}.vip-post{max-width:260px;margin:0 auto}.vip h3{font-size:22px}.vip-time{grid-template-columns:1fr}.vip-chips span{font-size:12.5px;padding:6px 12px}.vip-go,.vip-more,.vip-tel{flex:1;text-align:center;font-size:13.5px}}
+  /* 원장님·교사연수 (교육연수 PART 1) */
+  #tr-sec{scroll-margin-top:70px}
+  .tr-top{display:grid;grid-template-columns:290px 1fr;gap:30px;align-items:start}
+  .tr-post{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(30,40,80,.12)}
+  .tr-post img{width:100%;display:block}
+  .tr-badge{display:inline-block;background:var(--bg);color:var(--c);font-weight:800;font-size:12.5px;padding:4px 12px;border-radius:99px}
+  .tr-info h3{font-size:22px;font-weight:900;line-height:1.4;margin:10px 0 14px}
+  .tr-q{margin:0 0 14px;background:#fff8e6;border-left:4px solid #f0c24b;border-radius:10px;padding:14px 18px;font-weight:800;font-size:15px;line-height:1.6}
+  .tr-q small{display:block;margin-top:6px;color:var(--c);font-size:12px}
+  .tr-lead{color:var(--sub);font-size:14.5px;line-height:1.7;margin:0 0 14px}
+  .tr-dl{background:var(--bg);border-radius:14px;padding:14px 16px;margin:0 0 18px;display:grid;gap:8px}
+  .tr-dl div{display:flex;gap:12px;align-items:baseline}
+  .tr-dl dt{flex:none;background:#1b2238;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+  .tr-dl dd{margin:0;font-weight:800;font-size:14.5px}
+  .tr-info h4,.tr-ph{font-size:15.5px;font-weight:900;margin:0 0 8px}
+  .tr-ol{margin:0 0 18px;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.65}
+  .tr-ol mark{background:linear-gradient(transparent 55%,#ffd56b 55%);font-weight:900;color:inherit}
+  .tr-acts{display:flex;flex-wrap:wrap;gap:8px}
+  .tr-acts a{font-weight:900;font-size:13.5px;padding:9px 18px;border-radius:99px;text-decoration:none}
+  .tr-go{background:#1b2238;color:#fff}
+  .tr-tel{background:var(--c);color:#fff}
+  .tr-more{border:1.5px solid #1b2238;color:#1b2238}
+  .tr-ph{margin-top:26px}
+  .tr-prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .tr-prev figure{margin:0}
+  .tr-prev a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s}
+  .tr-prev a:hover{transform:translateY(-3px)}
+  .tr-prev img{width:100%;display:block}
+  .tr-prev figcaption{font-size:12.5px;color:var(--sub);margin-top:6px;font-weight:700}
+  .tr-foot{margin-top:20px;display:flex;align-items:center;gap:14px;background:#f2f9f4;border:1px solid #d6ecdc;border-radius:14px;padding:16px 20px}
+  .tr-foot>span{font-size:26px}
+  .tr-foot div{flex:1}
+  .tr-foot b{display:block;font-size:15px}
+  .tr-foot small{color:var(--sub);font-size:13px}
+  .tr-foot a{background:#1b2238;color:#fff;font-weight:900;font-size:13px;padding:9px 16px;border-radius:99px;text-decoration:none;white-space:nowrap}
+  @media (max-width:820px){.tr-top{grid-template-columns:1fr}.tr-post{max-width:320px;margin:0 auto}.tr-info h3{font-size:19px}.tr-dl div{flex-direction:column;gap:4px}.tr-prev{grid-template-columns:1fr 1fr}.tr-foot{flex-wrap:wrap}}
   /* 부모연수 (교육연수 PART 2) */
   #pe-sec{scroll-margin-top:70px}
   .pe-grp{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:22px;margin-bottom:22px;overflow:hidden;box-shadow:0 6px 20px rgba(30,40,80,.05)}
@@ -924,6 +960,30 @@
     const DETAIL=window.PROGRAM_DETAIL||{};
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const PG=window.PARENT_GROUPS||[];
+    // 원장님·교사연수 (교육연수 PART 1) — 연수가 바뀌면 이 안의 글자와 사진만 고치세요
+    const TR=[
+      {kick:'원장님 · 교사 OT',name:'임파워먼트 영유아교육연구소',sub:'2027 오리엔테이션 · 교육 안내 · 미리보기',c:'#3f7f8a',bg:'#eef6f6',
+        poster:'training/jini-1.jpg',badge:'원장님·교사 연수 · 12월 10일',
+        title:'2027 「AI가 도와줄지니」 연수<br>〈나답게 빛나는 오리엔테이션〉',
+        quote:['“미리보기는 여기까지! 우리 원에 딱 맞게 길을 내실 수 있도록 한 땀 한 땀 최선을 다하겠습니다.”','임파워먼트 영유아교육연구소'],
+        lead:'원장님, 터닝포인트를 만들어 볼까요? 우리 원의 고유성을 살리는 OT, 〈AI가 도와줄지니〉 대면 연수에서 만나요.',
+        facts:[['일정','2026년 12월 10일(목) · 순천'],['시간','1부 오후 1:00~2:30 · 2부 오후 4:30~6:00 (약 80분)'],['대상','원장님 · 교사'],['장소','순천 더헤윰 웨딩컨벤션 1층'],['신청','참석 신청 버튼 또는 FUN 미래교육 061-725-1922']],
+        hList:'이번 OT에서 다루는 내용',
+        list:['우리 원 맞춤 오리엔테이션 준비를 위한 신입·재원 부모·교사 이해 및 <mark>2027 원 운영 키워드 발굴 골든벨</mark>','초대부터 안정적 적응까지, 나만의 서사로 부모님과 아이에게 길을 만들 <mark>TOP 4 OT 역량강화</mark>','서사가 있는 엔딩 마케팅, <mark>발표회 마지막 곡과 졸업식 콘텐츠</mark>'],
+        tel:'061-725-1922',
+        prev:[['training/jini-2.jpg','1. 무럭무럭 마을 · 2. 우리원 집들이'],['training/jini-3.jpg','3. 꼬마능력자 · 4. 두근두근 총출동'],['training/jini-4.jpg','5. 교사 소개 영상 · 6. 엔딩 영상']],
+        foot:['OT 자료 내려받기는 자료실에서','유치원·어린이집 OT 자료, 발표회 엔딩·졸업식 자료는 연수 후 비밀번호로 받으실 수 있습니다.']},
+      {kick:'원장님 설명회',name:'킨더로그 AI (이노뎁)',sub:'2026 전국 설명회 · 기능 안내 · 지역별 일정',c:'#3b4fd8',bg:'#eef0fd',
+        poster:'training/kinderlog-1.jpg',badge:'원장님 설명회 · 12월 10일 순천',
+        title:'킨더로그 AI 2026년 전국 설명회<br>〈아이를 이해하는 시선을 넓히다〉',
+        quote:['“행정은 AI에게, 선생님의 시선은 아이에게”','킨더로그 · 이노뎁(주)'],
+        lead:'AI가 관찰·기록의 초안을 돕고, 선생님이 확인하고 맥락을 더해 아이의 하루를 완성합니다. 한국영유아보육·교육진흥원 · 한국어린이집총연합회 · 이노뎁 3자 업무협약(2026.10.08)으로 함께합니다.',
+        facts:[['일정','2026년 12월 10일(목) · 순천 (전국 11개 지역 11.23~12.18)'],['시간','오전 10:30~12:00 설명회 + 첼로공연 · 12:00~13:00 점심식사'],['대상','어린이집 · 유치원 원장님'],['장소','순천 더헤윰 웨딩컨벤션'],['혜택','보육·교육 정보 공유 · 특별 공연·오찬 · 경품 추첨']],
+        hList:'설명회에서 만나보실 기능',
+        list:['원본 영상은 원 안에서만 분석되고, <mark>당일 밤 8시에 자동 삭제</mark>됩니다','영상·사진이 알아서 모이고, <mark>AI가 알림장 초안</mark>을 먼저 씁니다','놀이성향 16가지 동물 · 오늘의 감정 날씨 · <mark>활동성·사회성 수치</mark>','<mark>발달 체크 6개 영역</mark>과 원 평가 서류의 뼈대를 AI가'],
+        tel:'010-9220-4179',
+        prev:[['training/kinderlog-p1.jpg','1. 가장 먼저, 약속드립니다'],['training/kinderlog-p2.jpg','2~6. 아이의 하루가 기록으로'],['training/kinderlog-p3.jpg','7~8. 설명회에서 만나보실 기능'],['training/kinderlog-2.webp','3자 업무협약 체결'],['training/kinderlog-3.jpg','전국 설명회 지역별 일정']]}
+    ];
     const NAV=[
       ['programs','교육프로그램','#3C4CA8'],['goods','교구·가방','#ff7a59'],['training','교육연수','#e0a91f'],
       ['events','행사','#c95fe0'],['gifts','선물·주문','#1f8a5b'],['library','자료실','#5d6680']];
@@ -995,12 +1055,34 @@
         <section style="background:#fff"><div class="wrap">${head('TRAINING','이런 연수를 진행합니다','원장님·교사연수와 부모연수, 두 가지로 안내합니다.')}
           <div class="g2">
             <div class="box"><span class="kick">PART 1</span><h3>👩‍🏫 원장님 · 교사연수</h3><p>원 운영과 교실에 바로 쓸 수 있도록 연수와 오리엔테이션을 진행합니다.</p>
-              <ul class="plist2"><li>연수 이름을 입력하세요</li><li>프로그램별 교사 오리엔테이션</li><li>프로그램 설명회</li></ul>
-              <div class="acts2">${ask('연수 문의하기')}</div></div>
+              <ul class="plist2">${TR.map(t=>`<li>${t.name}</li>`).join('')}<li>프로그램별 교사 오리엔테이션 · 프로그램 설명회</li></ul>
+              <div class="acts2"><button class="btn btn-gold" type="button" data-trjump>원장님·교사연수 보기 ↓</button>${ask('연수 문의하기')}</div></div>
             <div class="box"><span class="kick">PART 2</span><h3>👪 부모연수</h3><p>학부모님과 함께 배우고 경험하는 부모교육과 부모참여 행사입니다.</p>
               <ul class="plist2">${PG.map(g=>`<li>${g.name.replace(/<\/?em>/g,'')}</li>`).join('')}<li>부모교육 · 영아 부모교육 · 부모참여행사 · 교직원 연수</li></ul>
               <div class="acts2"><button class="btn btn-gold" type="button" data-pejump>부모연수 프로그램 보기 ↓</button>${ask('부모연수 문의하기')}</div></div>
           </div></div></section>
+        <section id="tr-sec"><div class="wrap">${head('PART 1','원장님 · 교사연수','제공처별로 펼쳐서 교육 안내를 확인하세요. 미리보기 사진을 누르면 크게 볼 수 있습니다.')}
+          ${TR.map((t,ti)=>`<details class="pe-grp" open style="--c:${t.c};--bg:${t.bg}">
+            <summary><span class="pe-no">${String(ti+1).padStart(2,'0')}</span><span class="pe-t"><span class="pe-kick">${t.kick}</span><b>${t.name}</b><small>${t.sub}</small></span><span class="pe-chev" aria-hidden="true"></span></summary>
+            <div class="pe-body">
+              <div class="tr-top">
+                <a class="tr-post" href="${t.poster}" target="_blank" rel="noopener" title="크게 보기"><img src="${t.poster}" alt="${t.title} 안내 포스터" loading="lazy"></a>
+                <div class="tr-info">
+                  <span class="tr-badge">${t.badge}</span>
+                  <h3>${t.title}</h3>
+                  ${t.quote?`<blockquote class="tr-q">${t.quote[0]}<small>${t.quote[1]}</small></blockquote>`:''}
+                  <p class="tr-lead">${t.lead}</p>
+                  <dl class="tr-dl">${t.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+                  <h4>${t.hList}</h4>
+                  <ol class="tr-ol">${t.list.map(s=>`<li>${s}</li>`).join('')}</ol>
+                  <div class="tr-acts"><a class="tr-go" href="https://naver.me/GZDWHhNR" target="_blank" rel="noopener">참석 신청 →</a><a class="tr-tel" href="tel:${t.tel}">☎ ${t.tel}</a><a class="tr-more" href="${t.poster}" target="_blank" rel="noopener">상세 안내 ↗</a></div>
+                </div>
+              </div>
+              <h4 class="tr-ph">미리보기</h4>
+              <div class="tr-prev">${t.prev.map(([s,c])=>`<figure><a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="${c}" loading="lazy"></a><figcaption>${c}</figcaption></figure>`).join('')}</div>
+              ${t.foot?`<div class="tr-foot"><span>📁</span><div><b>${t.foot[0]}</b><small>${t.foot[1]}</small></div><a href="#/library">자료실에서 받기 →</a></div>`:''}
+            </div></details>`).join('')}
+        </div></section>
         <section id="pe-sec"><div class="wrap">${head('PART 2','부모연수','강사 이름을 누르면 펼치고 접을 수 있어요. 카드를 누르면 사진·영상·첨부자료를 볼 수 있습니다.')}
           ${PG.map((g,gi)=>`<details class="pe-grp" open style="--c:${g.c};--bg:${g.bg}">
             <summary><span class="pe-no">${String(gi+1).padStart(2,'0')}</span><span class="pe-t"><span class="pe-kick">${g.kick}</span><b>${g.name}</b><small>${g.sub}</small></span><span class="pe-chev" aria-hidden="true"></span></summary>
@@ -1106,6 +1188,7 @@
     // 부모연수 카드: 누르면 상세 창 (상담하기 버튼은 그대로 카카오톡으로)
     page.addEventListener('click',e=>{
       if(e.target.closest('[data-pejump]')){document.getElementById('pe-sec').scrollIntoView({behavior:'smooth'}); return;}
+      if(e.target.closest('[data-trjump]')){document.getElementById('tr-sec').scrollIntoView({behavior:'smooth'}); return;}
       const c=e.target.closest('.pe-card'); if(c&&!e.target.closest('.pe-ask')&&window.openProgram) window.openProgram(c.dataset.pp);
     });
     page.addEventListener('keydown',e=>{const c=e.target.closest('.pe-card'); if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); window.openProgram(c.dataset.pp);}});

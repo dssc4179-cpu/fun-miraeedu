@@ -133,6 +133,8 @@
   .ct-send{width:100%;margin-top:22px;padding:17px;border:0;border-radius:999px;background:#4f8a6e;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 12px 26px rgba(79,138,110,.3)}
   .ct-send:hover{background:#447a60}
   .ct-msg{margin:14px 0 0;padding:12px 16px;border-radius:12px;font-weight:700;white-space:pre-line}.ct-msg.ok{background:#eef6f1;color:#2f6a52}.ct-msg.bad{background:#fdecea;color:#b3261e}
+  .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .ct-send:disabled{opacity:.6;cursor:wait}
   .ct-note{font-size:13px;color:var(--sub);margin:12px 0 0;text-align:center}
   @media(max-width:900px){.ct-box{grid-template-columns:1fr;padding:22px;gap:28px}.ct-form{padding:22px}.ct-grid{grid-template-columns:1fr}}
   .greet-sec{background:linear-gradient(#fff5e6,#fff);padding:84px 0}
@@ -1301,6 +1303,8 @@
     ];
     // 상담 문의 페이지 — 신청서는 문자(휴대폰) 또는 카카오톡(PC)으로 보내요
     const CT_TO='010-9220-4179';
+    // 구글 시트 주소 — Apps Script '웹 앱' 배포 후 받은 주소(…/exec)를 '' 안에 넣으면 신청서가 시트에 바로 쌓여요. 비어 있으면 문자·카톡으로 보내요.
+    const CT_SHEET='';
     const CT_PH=[['대표','김현남','010-9220-4179','#4f8a6e'],['실장','김세아','010-4949-5078','#d9663f'],['팀장','박규현','010-2726-4179','#3C4CA8'],['사무실','','061-725-1922','#8a5cc2']];
     const CT_FIELDS=['교육프로그램','교구 · 가방','교육연수','행사','선물·주문','기타'];
     const PAGES={
@@ -1327,9 +1331,10 @@
             <div class="ct-lbl">관심 분야 (여러 개 선택 가능)</div>
             <div class="ct-chks">${CT_FIELDS.map(f=>`<label><input type="checkbox" name="관심 분야" value="${f}"><span>${f}</span></label>`).join('')}</div>
             <label class="ct-full">문의 내용<textarea name="문의 내용" rows="5" placeholder="궁금하신 내용을 편하게 적어 주세요."></textarea></label>
+            <input type="text" name="website" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit" class="ct-send">상담 신청하기</button>
             <p class="ct-msg" id="ct-msg" hidden></p>
-            <p class="ct-note">휴대폰에서는 문자 앱이, 컴퓨터에서는 카카오톡 채널이 열립니다. 내용이 담긴 채로 보내기만 누르시면 됩니다.</p>
+            <p class="ct-note">${CT_SHEET?'남겨 주신 내용은 담당자만 확인하며, 상담 연락에만 사용합니다.':'휴대폰에서는 문자 앱이, 컴퓨터에서는 카카오톡 채널이 열립니다. 내용이 담긴 채로 보내기만 누르시면 됩니다.'}</p>
           </form>
         </div></div></section>`,      programs:()=>hero('PROGRAMS · 2027','교육프로그램',`유아·영아 ${areaCnt}개 영역 ${uniq.size}종 프로그램의 활동과 교재 구성을 비교하고 안내 자료를 펼쳐 보세요.`)+steps('programs')+'<div id="pslot"></div>',
 
@@ -1502,6 +1507,14 @@
       const text=['[동심 FUN미래교육 상담 신청]','원 이름: '+(v('원 이름')||'-'),'성함: '+(v('성함')||'-'),'연락처: '+v('연락처'),'연락 편한 시간: '+v('연락 편한 시간'),'관심 분야: '+(picks||'-'),'문의 내용: '+(v('문의 내용')||'-')].join('\n');
       const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       msg.hidden=false; msg.className='ct-msg ok';
+      if(CT_SHEET){
+        const btn=f.querySelector('.ct-send'); btn.disabled=true; btn.textContent='보내는 중...';
+        fetch(CT_SHEET,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
+          .then(()=>{f.reset(); msg.className='ct-msg ok'; msg.textContent='✅ 상담 신청이 접수되었습니다. 확인 후 빠르게 연락드릴게요!';})
+          .catch(()=>{msg.className='ct-msg bad'; msg.textContent='보내지 못했어요. 잠시 후 다시 시도하시거나 '+CT_TO+'로 전화 주세요.';})
+          .finally(()=>{btn.disabled=false; btn.textContent='상담 신청하기';});
+        return;
+      }
       if(mobile){ msg.textContent='문자 앱이 열립니다. 보내기를 눌러 주세요.'; location.href='sms:'+CT_TO+(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(text); }
       else { (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>{msg.textContent='신청 내용을 복사했어요. 열리는 카카오톡 채팅창에 붙여넣기(Ctrl+V) 후 보내 주세요.';},()=>{msg.textContent='카카오톡 채팅창에 아래 내용을 보내 주세요:\n'+text;}); window.open(KAKAO,'_blank','noopener'); }
     });

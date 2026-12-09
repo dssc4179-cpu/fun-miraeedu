@@ -136,6 +136,21 @@
   .ev small{color:var(--coral);font-weight:700}
   .ev h4{font-size:16px;margin:2px 0 8px}
   .ev a{font-size:13.5px;font-weight:800;color:var(--navy2)}
+  .ev-box{border-top:4px solid var(--evc)}
+  .ev-box .kick{color:var(--evc)}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}}
+  .ev .th{position:relative;aspect-ratio:16/9;overflow:hidden}
+  .ev .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .ev.open{cursor:pointer}.ev.open:hover .th img{transform:scale(1.05)}
+  .ev .emo{font-size:40px}.ev .emo-t{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--navy)}
+  .ev .th:has(.emo){background:color-mix(in srgb,var(--evc) 16%,#fff);display:grid;place-items:center}
+  .ev .play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px}
+  .ev .cnt,.ev .soon{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+  .ev .soon{left:8px;right:auto;background:rgba(255,255,255,.92);color:var(--navy)}
+  .ev small{color:var(--evc)}
+  .ev-empty{border:1px dashed var(--line);border-radius:16px;padding:40px 16px;text-align:center;color:var(--sub);font-weight:700;background:#fafbfe}
+  .lb-slide iframe{width:min(1100px,96vw);aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
   .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f}
   .flow div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
   .flow b{display:block;font-size:16px;margin-top:6px}
@@ -1001,12 +1016,14 @@
     const uniq=new Set([...PROGRAMS.kids,...PROGRAMS.baby].flatMap(a=>a.items.map(n=>n.replace(/\s*\(Level A\)$/,''))));
     const areaCnt=new Set([...PROGRAMS.kids,...PROGRAMS.baby].map(a=>a.area)).size;
 
-    // 행사 테마 — [이름, 설명]
+    // 행사 테마 — [이름, 설명, 키, 색]  (놀이·테마 행사는 팀장님이 직접 채울 예정)
     const EVENT_THEMES=[
-      ['그림책 행사','이야기 속 장면을 놀이와 체험으로 만나요.'],['안전행사','생활 속 안전을 몸으로 익혀요.'],
-      ['직업·역할놀이 행사','여러 직업을 직접 체험해 봐요.'],['영어행사','영어로 즐기는 특별한 하루'],
-      ['영아반 행사','영아 눈높이에 맞춘 오감 체험'],['놀이·테마 행사','계절과 테마에 맞춘 원내 체험'],
-      ['인형극 공연','원으로 찾아가는 인형극']];
+      ['그림책 행사','이야기 속 장면을 놀이와 체험으로 만나요.','picture','#c2416b'],['안전행사','교통·실종·응급 상황을 몸으로 익혀요.','safety','#d9512c'],
+      ['직업·역할놀이 행사','여러 직업과 역할이 되어 상상 속 세계를 경험해요.','job','#0f8383'],['영어행사','영어를 놀이와 체험으로 가깝게 만나요.','english','#1f8f6b'],
+      ['영아반 행사','영아의 감각과 생활 습관에 맞춘 놀이예요.','infant','#5f8a1c'],['놀이·테마 행사','가게 놀이부터 계절·전통 놀이, 가족 놀이까지 특별한 하루를 만들어요.','play','#6c4fd8'],
+      ['인형극 공연','인형극으로 무대의 즐거움을 나눠요.','stage','#9b3aa8']];
+    // 행사 목록 — t 이름, s 부제, k 테마, img 대표사진, g 사진 더보기, y 유튜브, emo 사진 없을 때 그림, soon 사진·영상 준비 중
+    const EVENTS=[{"t":"파티를 좋아하는 악어","s":"","k":"picture","img":"events/e00.webp","soon":1},{"t":"암탉 아줌마의 이상한 하루","s":"","k":"picture","img":"events/e01.webp","y":"cCIROo6VSz4"},{"t":"언제나 너를 사랑해","s":"","k":"picture","img":"events/e02.webp","soon":1},{"t":"꼬마마녀와 비밀의 숲","s":"성폭력·아동학대 예방","k":"safety","img":"events/e03.webp","y":"Q3daJgIRhYI"},{"t":"유괴범은 과연 누구","s":"실종·유괴 예방","k":"safety","img":"events/e04.webp","soon":1},{"t":"버스에서 무슨 일이","s":"교통안전","k":"safety","img":"events/e05.webp","soon":1},{"t":"비의 요정과 안전실험실","s":"교통·자연재해","k":"safety","img":"events/e06.webp","soon":1},{"t":"도와줘요 안전대장","s":"응급안전·CPR","k":"safety","img":"events/e07.webp","soon":1},{"t":"건축 사무소","s":"","k":"job","img":"events/e08.webp","soon":1},{"t":"꼬마 고고학자","s":"","k":"job","img":"events/e09.webp","y":"Np_7UhkgOmo"},{"t":"탐정의 집","s":"","k":"job","img":"events/e10.webp","y":"PoL5isg8Hqg"},{"t":"외과의사 직업체험","s":"","k":"job","img":"events/e12.webp","g":["events/e12_1.webp"]},{"t":"과학수사대 직업체험","s":"","k":"job","img":"events/e13.webp","g":["events/e13_1.webp"]},{"t":"배고픈 상어의 뱃속탐험","s":"여름","k":"job","img":"events/e23.webp","y":"VIwo-RKW64Y"},{"t":"슈퍼 히어로","s":"","k":"job","img":"events/e31.webp","soon":1},{"t":"유령의 성","s":"할로윈","k":"job","img":"events/e32.webp","y":"NTCoBox5Xuo"},{"t":"외계인 가족의 변신놀이","s":"","k":"job","img":"events/e33.webp","y":"FXaOI4EufHg"},{"t":"이 치마가 이래봬도","s":"","k":"job","img":"events/e34.webp","y":"r6ovjosYM-g"},{"t":"시크릿 퍼레이드","s":"","k":"job","img":"events/e35.webp","y":"f4SgGfv75XI"},{"t":"상상모터쇼","s":"","k":"job","img":"events/e36.webp","y":"kBtkhppAK-o"},{"t":"맵프렌즈","s":"세계 지도 여행","k":"job","img":"events/e37.webp","y":"_wYVXLcM-G0"},{"t":"세상의 모든 슈퍼스타","s":"음악 발표","k":"job","img":"events/e48.webp","y":"PnuDmDZros0"},{"t":"헬로 매너스쿨","s":"Hello Manner School","k":"english","emo":"🎩","soon":1},{"t":"100세 헬시클럽","s":"100th Healthy Club","k":"english","emo":"💪","soon":1},{"t":"치카치카 칫솔 원정대","s":"","k":"infant","img":"events/e19.webp","soon":1},{"t":"말랑말랑 감각놀이 연구소","s":"","k":"infant","img":"events/e20.webp","soon":1},{"t":"흥문이의 입냄새","s":"인형극","k":"stage","img":"events/e43.webp","soon":1},{"t":"아빠맨의 탄생","s":"뮤지컬 인형극","k":"stage","img":"events/e44.webp","soon":1},{"t":"쿠키 상자에 들어간 젤리","s":"인형극","k":"stage","img":"events/e45.webp","y":"aHSq0dl6z40"},{"t":"화를 참지 못하는 페르갈","s":"인형극","k":"stage","img":"events/e46.webp","soon":1},{"t":"비둘기 탐정","s":"인형극","k":"stage","img":"events/e47.webp","soon":1}];
     let evTheme=0, libTab=0, libGroup='kids', bookId=null, curBook=null;
     const bsrc=p=>window.BOOKS.base+'p'+String(p).padStart(2,'0')+'.webp';
 
@@ -1098,10 +1115,14 @@
 
       events:()=>hero('FUN EVENTS','우리 원에 오는 행사,<br>아이들의 특별한 하루','그림책과 인형극부터 안전·영어·역할놀이까지, 우리 원에 맞는 행사를 골라 보세요.')+steps('events')+`
         <section><div class="wrap">${head('EVENT GUIDE',`${EVENT_THEMES.length}가지 테마로 만나는 원내행사`,'테마를 누르면 행사별 사진과 안내를 보실 수 있습니다.')}
-          <div class="themes" id="ev-themes">${EVENT_THEMES.map((t,i)=>`<button type="button" data-ev="${i}" class="${i===evTheme?'on':''}">${t[0]}<small>0</small></button>`).join('')}</div>
-          <div class="box"><span class="kick">${EVENT_THEMES[evTheme][0]}</span><p style="margin:4px 0 16px">${EVENT_THEMES[evTheme][1]}</p>
-            <div class="g3">${[1,2,3].map(n=>`<div class="ev"><div class="th">📷 사진·영상 공개 예정</div><div class="b"><small>${EVENT_THEMES[evTheme][0]}</small><h4>행사 이름 ${n}을 입력하세요</h4><a href="${KAKAO}" target="_blank" rel="noopener">이 행사 상담하기 →</a></div></div>`).join('')}</div>
-            <p class="tip">영상과 사진은 촬영 당시 자료입니다. 현재 제공 여부와 행사 구성은 상담 시 확인해 주세요.</p></div>
+          <div class="themes" id="ev-themes">${EVENT_THEMES.map((t,i)=>`<button type="button" data-ev="${i}" class="${i===evTheme?'on':''}">${t[0]}<small>${EVENTS.filter(e=>e.k===t[2]).length}</small></button>`).join('')}</div>
+          ${(()=>{const T=EVENT_THEMES[evTheme], L=EVENTS.filter(e=>e.k===T[2]), nv=L.filter(e=>e.y).length;
+            return `<div class="box ev-box" style="--evc:${T[3]}"><span class="kick">행사 ${L.length}개${nv?` · 영상 ${nv}편`:''}</span><h3 style="margin:4px 0 2px">${T[0]}</h3><p style="margin:0 0 16px">${T[1]}</p>
+            ${L.length?`<div class="g4 ev-grid">${L.map(e=>{const i=EVENTS.indexOf(e), n=(e.img?1:0)+(e.g||[]).length, open=e.y||n;
+              return `<article class="ev${open?' open':''}" ${open?`data-evo="${i}" tabindex="0" role="button" aria-label="${e.t} ${e.y?'영상':'사진'} 보기"`:''}><div class="th">${e.img?`<img src="${e.img}" alt="${e.t}" loading="lazy">`:`<span class="emo">${e.emo||'🎉'}</span><b class="emo-t">${e.t}</b>`}${e.y?'<i class="play">▶</i>':''}${!e.y&&n>1?`<i class="cnt">사진 ${n}</i>`:''}${e.soon?'<i class="soon">사진·영상 준비 중</i>':''}</div><div class="b"><small>${T[0]}${e.s?' · '+e.s:''}</small><h4>${e.t}</h4></div></article>`;}).join('')}</div>`
+              :`<div class="ev-empty">📷 행사 사진과 안내를 준비하고 있습니다. 궁금한 행사는 상담으로 먼저 문의해 주세요.</div>`}
+            <div class="center" style="margin-top:18px">${ask('이 테마 행사 상담하기')}</div></div>`;})()}
+            <p class="tip">영상과 사진은 촬영 당시 자료입니다. 현재 제공 여부와 행사 구성은 상담 시 확인해 주세요.</p>
         </div></section>
         <section style="background:#fff"><div class="wrap">${head('HOW IT WORKS','행사는 담당자와 상의 후<br>예약이 가능합니다')}
           <div class="flow"><div><b>상담 문의</b><span>원하는 행사와 날짜를 알려 주세요</span></div><div><b>일정·인원 협의</b><span>원 규모와 공간에 맞춰 조정해요</span></div><div><b>예약 확정</b><span>날짜와 구성을 확정해요</span></div><div><b>원내 행사 진행</b><span>우리 원으로 찾아갑니다</span></div></div>
@@ -1205,9 +1226,17 @@
     document.body.appendChild(lb);
     const track=lb.querySelector('#lb-track'), cap=lb.querySelector('#lb-cap');
     const lbIdx=()=>Math.round(track.scrollLeft/track.clientWidth);
-    const lbCap=()=>{cap.textContent=`${curBook.name} · ${lbIdx()+1} / ${curBook.pages.length}`;};
-    function openLB(i){
-      track.innerHTML=curBook.pages.map((p,n)=>`<div class="lb-slide"><img src="${bsrc(p)}" alt="${curBook.name} 카탈로그 ${n+1}쪽" ${Math.abs(n-i)>2?'loading="lazy"':''}></div>`).join('');
+    let lbName='', lbN=0;
+    const lbCap=()=>{cap.textContent=lbN>1?`${lbName} · ${lbIdx()+1} / ${lbN}`:lbName;};
+    function openLB(i){ openSlides(curBook.name, curBook.pages.map((p,n)=>`<img src="${bsrc(p)}" alt="${curBook.name} 카탈로그 ${n+1}쪽" ${Math.abs(n-i)>2?'loading="lazy"':''}>`), i); }
+    // 행사 사진·영상 보기
+    function openEvent(e){ const sl=[]; if(e.y) sl.push(`<iframe src="https://www.youtube.com/embed/${e.y}?autoplay=1&rel=0" title="${e.t} 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`);
+      [e.img,...(e.g||[])].filter(Boolean).forEach((p,n)=>sl.push(`<img src="${p}" alt="${e.t} 사진 ${n+1}">`)); if(sl.length) openSlides(e.t, sl, 0); }
+    page.addEventListener('click',ev=>{const c=ev.target.closest('[data-evo]'); if(c) openEvent(EVENTS[+c.dataset.evo]);});
+    page.addEventListener('keydown',ev=>{const c=ev.target.closest('[data-evo]'); if(c&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault(); openEvent(EVENTS[+c.dataset.evo]);}});
+    function openSlides(name, slides, i){
+      lbName=name; lbN=slides.length;
+      track.innerHTML=slides.map(h=>`<div class="lb-slide">${h}</div>`).join('');
       lb.hidden=false; document.body.style.overflow='hidden';
       requestAnimationFrame(()=>{track.scrollLeft=track.clientWidth*i; lbCap();});
     }

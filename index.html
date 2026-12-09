@@ -1076,7 +1076,7 @@
       const files=(d.provided||[]).filter(f=>f.href);
       if(files.length) parts.push(`<h4>📂 ${esc(d.hFiles||'자료 다운로드')}</h4><div class="pm-files">${files.map(f=>`<a href="${esc(/^https?:/.test(f.href)?f.href:asset(f.href))}" target="_blank" rel="noopener" download="${esc(f.name||'')}"><span>📄 ${esc(f.label)}</span><small>${esc(f.desc||f.ext||'')}</small></a>`).join('')}</div>`);
       if(d.note) parts.push(`<div class="pm-note">${esc(d.note)}</div>`);
-      parts.push(`<div class="pm-acts"><a class="btn kbtn" href="#/contact">💬 이 프로그램 상담하기</a><a class="btn btn-line" href="tel:061-725-1922">☎ 061-725-1922</a></div></div>`);
+      parts.push(`<div class="pm-acts"><a class="btn kbtn" href="#/contact">💬 이 프로그램 상담하기</a></div></div>`);
       box.innerHTML=parts.join('');
       pm.classList.add('open'); document.body.style.overflow='hidden'; pm.scrollTop=0;
       box.querySelector('.pm-x').focus();

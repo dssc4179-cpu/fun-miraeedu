@@ -849,7 +849,7 @@
         <input id="psq" type="search" placeholder="프로그램 이름 검색 (예: 메타, 영어, 과학)" aria-label="프로그램 검색" autocomplete="off"></label>
       <div class="chips" id="chips"></div>
       <div id="plist"></div>
-      <div class="center"><a href="https://pf.kakao.com/_VFxdNb/chat" target="_blank" rel="noopener" class="btn btn-gold">💬 프로그램 상담·샘플 요청</a></div>
+      <div class="center"><a href="#/contact" class="btn btn-gold">💬 프로그램 상담·샘플 요청</a></div>
     </div>
   </section>
 
@@ -1045,7 +1045,7 @@
           <div class="d">${esc(d.desc)}</div>
           ${pts.length?`<ul>${pts.map(s=>`<li title="${esc(s)}">${esc(s)}</li>`).join('')}</ul>`:''}</div>`;
       }
-      if(!d) return `<div class="pcard"><b>${esc(n)}</b><a href="${KAKAO}" target="_blank" rel="noopener">상담하기 →</a></div>`;
+      if(!d) return `<div class="pcard"><b>${esc(n)}</b><a href="#/contact">상담하기 →</a></div>`;
       const extra=[(d.imgs||[]).length?'사진 '+d.imgs.length:'',(d.yt||d.mp4)?'영상':'',(d.provided||[]).length?'자료':''].filter(Boolean).map(t=>`<span class="badge">${t}</span>`).join(' ');
       return `<div class="pcard has" data-p="${esc(n)}" tabindex="0" role="button"><b>${esc(n)}</b><p>${esc(d.desc)}</p>
         <div class="row"><span>${extra}</span><button class="more" type="button">자세히 보기 →</button></div></div>`;
@@ -1076,7 +1076,7 @@
       const files=(d.provided||[]).filter(f=>f.href);
       if(files.length) parts.push(`<h4>📂 ${esc(d.hFiles||'자료 다운로드')}</h4><div class="pm-files">${files.map(f=>`<a href="${esc(/^https?:/.test(f.href)?f.href:asset(f.href))}" target="_blank" rel="noopener" download="${esc(f.name||'')}"><span>📄 ${esc(f.label)}</span><small>${esc(f.desc||f.ext||'')}</small></a>`).join('')}</div>`);
       if(d.note) parts.push(`<div class="pm-note">${esc(d.note)}</div>`);
-      parts.push(`<div class="pm-acts"><a class="btn kbtn" href="${KAKAO}" target="_blank" rel="noopener">💬 이 프로그램 상담하기</a><a class="btn btn-line" href="tel:061-725-1922">☎ 061-725-1922</a></div></div>`);
+      parts.push(`<div class="pm-acts"><a class="btn kbtn" href="#/contact">💬 이 프로그램 상담하기</a><a class="btn btn-line" href="tel:061-725-1922">☎ 061-725-1922</a></div></div>`);
       box.innerHTML=parts.join('');
       pm.classList.add('open'); document.body.style.overflow='hidden'; pm.scrollTop=0;
       box.querySelector('.pm-x').focus();
@@ -1091,6 +1091,7 @@
       if(nav){const g=document.getElementById('pm-gal'); g.scrollBy({left:g.clientWidth*0.85*nav.dataset.dir,behavior:'smooth'});}
     });
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pm.classList.contains('open')) closeDetail();});
+    window.addEventListener('hashchange',()=>{if(pm.classList.contains('open')) closeDetail();});
     document.querySelectorAll('.ptab').forEach(t=>t.addEventListener('click',()=>{
       document.querySelectorAll('.ptab').forEach(x=>x.classList.toggle('on',x===t));
       group=t.dataset.g; filter=null; render();
@@ -1154,7 +1155,8 @@
         <div class="eyebrow">${en}</div><h1>${title}</h1><p>${desc}</p></div>${heroArt(k)}</div></div>${ground}</div>`;
     const steps=cur=>`<nav class="steps wrap" aria-label="영역 메뉴">${NAV.map(([k,t,c],i)=>`<a href="#/${k}" class="${k===cur?'on':''}"><i style="background:${c}">${i+1}</i>${t}</a>`).join('')}</nav>`;
     const head=(en,h,p)=>`<div class="sec-head"><div class="en">${en}</div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`;
-    const ask=(label='상담하기')=>`<a class="btn kbtn" href="${KAKAO}" target="_blank" rel="noopener">💬 ${label}</a>`;
+    // 상담·문의 버튼은 모두 상담 문의 페이지로
+    const ask=(label='상담하기')=>`<a class="btn kbtn" href="#/contact">💬 ${label}</a>`;
     const uniq=new Set([...PROGRAMS.kids,...PROGRAMS.baby].flatMap(a=>a.items.map(n=>n.replace(/\s*\(Level A\)$/,''))));
     const areaCnt=new Set([...PROGRAMS.kids,...PROGRAMS.baby].map(a=>a.area)).size;
 
@@ -1406,7 +1408,7 @@
               <div class="pe-grid">${g.items.map(n=>{const d=DETAIL[n]||{};return `<article class="pe-card" data-pp="${esc(n)}" tabindex="0" role="button">
                 <div class="pe-cv"><img src="${esc(d.cover||'')}" alt="${esc(n)} 소개 이미지" loading="lazy">${d.yt?'<span class="pe-play">▶</span>':''}</div>
                 <div class="pe-b"><span class="pe-badge">${esc(d.badge||d.cat)}</span><h4>${esc(n)}</h4><p>${esc(d.desc)}</p></div>
-                <div class="pe-ft"><span class="pe-more">자세히 보기 →</span><a class="pe-ask" href="${KAKAO}" target="_blank" rel="noopener">상담하기</a></div></article>`;}).join('')}</div>
+                <div class="pe-ft"><span class="pe-more">자세히 보기 →</span><a class="pe-ask" href="#/contact">상담하기</a></div></article>`;}).join('')}</div>
             </div></details>`).join('')}
           <p class="tip">강사 일정과 진행 방식은 원 상황에 맞춰 상담 후 안내해 드립니다.</p>
         </div></section>`,
@@ -1441,7 +1443,7 @@
                 <p class="gf-desc">${g.desc}</p>
                 <ul class="gf-list2">${g.items.map(i=>`<li>${i}</li>`).join('')}</ul>
                 <p class="gf-note">${g.note}</p>
-                <div class="gf-acts"><a class="gf-ask" href="${KAKAO}" target="_blank" rel="noopener">이 선물 문의하기</a><button class="gf-share" type="button" onclick="share()">↗ 공유하기</button></div></div>
+                <div class="gf-acts"><a class="gf-ask" href="#/contact">이 선물 문의하기</a><button class="gf-share" type="button" onclick="share()">↗ 공유하기</button></div></div>
             </article>`).join('')}</div>
           <p class="tip">원의 행사 일정과 수량에 맞춰 안내해 드립니다. 주문 시 원명, 수량, 행사 날짜를 알려 주세요.</p>
         </div></section>`,

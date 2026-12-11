@@ -1632,11 +1632,14 @@
       const h=location.hash, m=h.match(/^#\/(\w+)(?:\/([\w-]+))?/), k=m&&PAGES[m[1]]?m[1]:null;
       if(k){
         bookId=k==='books'?(m[2]||null):null;
+        // #/library/ot-kg-1 ~ ot-dc-4 : OT 컨셉별 바로가기 (유치원 kg / 어린이집 dc, 컨셉 1~4)
+        const otGo=k==='library'?/^ot-(kg|dc)-([1-4])$/.exec(m[2]||''):null;
+        if(otGo){ libTab=1; otKind=otGo[1]; otOpen=-1; otLinks=null; }
         paint(k); document.body.classList.add('sub');
         document.title=(k==='books'?'도서전집':k==='contact'?'상담 문의':NAV.find(n=>n[0]===k)[1])+' | 동심 FUN미래교육';
         // #/training/tr 이면 원장님·교사연수(PART 1)로 바로 이동
         const bp=bookId?document.getElementById('bpubs'):(k==='training'&&m[2]==='tr'?document.getElementById('tr-sec'):null);
-        if(bp){bp.scrollIntoView({behavior:'instant'}); setTimeout(()=>bp.isConnected&&bp.scrollIntoView({behavior:'instant'}),400);} else window.scrollTo({top:0,behavior:'instant'});
+        if(otGo){ const c=page.querySelector('[data-ot="'+(otGo[2]-1)+'"]'); if(c){ c.scrollIntoView({block:'center',behavior:'instant'}); c.click(); } } else if(bp){bp.scrollIntoView({behavior:'instant'}); setTimeout(()=>bp.isConnected&&bp.scrollIntoView({behavior:'instant'}),400);} else window.scrollTo({top:0,behavior:'instant'});
       } else {
         const t=h.length>1&&!h.startsWith('#/')?document.querySelector(h):null;
         // #contact 처럼 영역 페이지에서도 보이는 곳이면 그대로 두고, 첫 화면 안의 곳이면 첫 화면으로 돌아갑니다

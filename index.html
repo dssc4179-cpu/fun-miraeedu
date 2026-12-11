@@ -305,6 +305,36 @@
   .pdl i{font-style:normal;flex:none;font-size:10px;font-weight:900;color:#fff;background:var(--tc);border-radius:5px;padding:2px 5px;letter-spacing:.02em}
   .file .pdl span{flex:1;min-width:0;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;margin:0;align-self:auto;padding:0;background:none;border-radius:0;font-size:13px;color:var(--ink);font-weight:700}
   .pdl em{font-style:normal;flex:none;font-size:11.5px;color:var(--sub);font-weight:700}
+  .ot-head{display:flex;gap:18px;align-items:center;margin-bottom:18px}.ot-head img{width:74px;flex:none}.ot-head h3{margin:0 0 4px;font-size:24px;color:var(--navy)}.ot-head p{color:var(--sub);font-size:14.5px}
+  .ot-intro{background:#e8f0fc;border-radius:22px;padding:24px 26px;margin-bottom:14px}.ot-intro small{display:block;color:#4a6fbf;font-weight:900;letter-spacing:.08em;font-size:13px}.ot-intro b{display:block;font-size:22px;color:var(--navy);margin:8px 0 12px;line-height:1.35}
+  .ot-lock{display:inline-block;border:1.5px solid #4a6fbf;color:#4a6fbf;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13.5px}.ot-intro p{color:var(--sub);font-size:14px;margin-top:12px}
+  .ot-note{background:#e8f0fc;color:#4a6fbf;font-weight:700;font-size:14px;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+  .ot-cards{display:grid;gap:14px}.ot-card{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:22px;align-items:center;text-align:left;font:inherit;border:0;cursor:pointer;background:var(--ob);border-radius:22px;padding:16px;transition:transform .15s,box-shadow .15s}
+  .ot-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(21,34,72,.12)}.ot-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+  .ot-card small{display:block;color:var(--oc);font-weight:900;font-size:13px}.ot-card b{display:block;font-size:20px;color:var(--ink);margin:4px 0}.ot-card em{display:block;font-style:normal;color:var(--sub);font-size:13.5px}.ot-card i{display:inline-block;font-style:normal;margin-top:12px;background:var(--navy);color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+  .ot-card{position:relative;padding-right:80px;width:100%}.ot-chev{position:absolute;right:22px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:var(--oc);display:grid;place-items:center}.ot-chev::after{content:'';width:11px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+  .ot-item.open .ot-chev::after{transform:translateY(3px) rotate(-135deg)}.ot-item.open .ot-card{border-radius:22px 22px 0 0}.ot-detail{border:2px solid var(--line);border-top:0;border-radius:0 0 22px 22px;padding:18px;background:#fff;animation:otIn .25s ease}@keyframes otIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media(max-width:760px){.ot-card{padding-right:16px}.ot-chev{top:16px;right:16px;margin-top:0;width:38px;height:38px}}
+  .ot-back{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;margin-bottom:14px}
+  .ot-top{background:var(--ob);border-radius:22px;padding:24px 26px}.ot-top small{color:var(--oc);font-weight:900;font-size:13px}.ot-top h3{margin:6px 0;font-size:26px;color:var(--navy)}.ot-top p{color:var(--sub);font-size:14.5px}
+  .ot-prop{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}.ot-prop p{color:var(--sub);font-size:13.5px}
+  .ot-story{border-radius:22px;background:var(--ob);padding:18px 22px 24px;margin-bottom:14px}.ot-st-top{display:flex;justify-content:space-between;color:var(--oc);font-weight:900;font-size:13.5px;margin-bottom:14px}
+  .ot-st-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 1fr;gap:26px}.ot-art{display:grid;grid-template-columns:1fr 34%;gap:10px;align-items:end}.ot-art img{width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.15);display:block}.ot-hint{grid-column:1/-1;color:var(--sub);font-size:12.5px}
+  .ot-story h4{font-size:26px;color:var(--navy);margin:0}.ot-story h4 small{font-size:15px;color:var(--sub);margin-left:8px}.ot-q{color:var(--oc);font-weight:800;margin:6px 0 8px}.ot-story p{color:var(--ink);font-size:14.5px;line-height:1.7}
+  .ot-song{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 14px;margin:14px 0 10px}.ot-song>span{margin-left:auto;color:var(--sub);font-size:13px;font-weight:700}
+  .ot-play{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;font:inherit}.ot-play>span{width:0;height:0;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+  .ot-play.on{background:var(--coral)}.ot-play.on>span{border:0;width:12px;height:12px;background:#fff;margin:0}
+  .ot-song-t small{display:block;color:var(--sub);font-size:12px;font-weight:700}.ot-song-t b{font-size:15px}
+  .ot-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.ot-chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:var(--ink)}.ot-chips .x{background:transparent;border:1px dashed var(--oc);color:var(--oc)}
+  .ot-dl{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:16px;padding:10px 16px;text-decoration:none;cursor:pointer}.ot-dl small{display:block;font-size:11.5px;opacity:.8;font-weight:600}.ot-dl b{font-size:15px}.ot-dl i{font-style:normal;font-weight:800;font-size:13px;background:rgba(255,255,255,.15);border-radius:999px;padding:4px 10px;margin-left:6px}
+  .ot-dl.off{background:#9aa3b8}.ot-dl.big{padding:12px 18px}.ot-dl .ic img{width:38px;height:44px;object-fit:contain;background:#fff;border-radius:10px;padding:2px}
+  .ot-sec{border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:14px}.ot-h{color:var(--coral);font-weight:900;letter-spacing:.12em;font-size:12.5px}.ot-sec h4{font-size:21px;color:var(--navy);margin:4px 0}.ot-sec>p,.ot-songhead p{color:var(--sub);font-size:14px}
+  .ot-songhead{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+  .ot-songs{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.ot-songs li{display:flex;align-items:center;gap:12px;background:#f7f8fc;border-radius:14px;padding:9px 14px}.ot-songs li>span{margin-left:auto;color:var(--sub);font-size:12.5px;font-weight:700}
+  .ot-key{flex-direction:column;gap:0;line-height:1}.ot-key i{font-style:normal;font-size:10px}.ot-key b{font-size:13px}
+  .ot-seas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.ot-seas>div{background:#f7f8fc;border-radius:18px;padding:18px;text-align:center}.ot-seas img{height:150px;object-fit:contain;display:block;margin:0 auto 8px}.ot-seas small{color:var(--coral);font-weight:900;font-size:12px}.ot-seas b{display:block;font-size:17px;margin:2px 0}.ot-seas p{color:var(--sub);font-size:13.5px;margin-bottom:10px}
+  .ot-notice{background:#f7f8fc;border-radius:18px;padding:18px 20px;font-size:13.5px;color:var(--sub);line-height:1.75}.ot-notice p+p{margin-top:8px}.ot-notice b{color:var(--ink)}.ot-notice a{color:var(--navy);font-weight:800}
+  @media(max-width:760px){.ot-card,.ot-st-grid,.ot-songs,.ot-seas{grid-template-columns:1fr}.ot-card{gap:12px}}
   .pw-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,22,48,.55);display:grid;place-items:center;padding:20px}
   .pw-modal[hidden]{display:none}
   .pw-box{position:relative;width:min(380px,100%);background:#fff;border-radius:24px;padding:30px 26px 22px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.3)}
@@ -1338,6 +1368,10 @@
     // 연간계획안 — 비밀번호로 잠근 파일(plans/). 프로그램 이름: [파일 번호…]
     const PLANS={"salt":"VaBX/orn8Zu3tY8qHXyx0Q==","iter":150000,"check":"GbmZTYlMdlcYPVRIBPlIN75aOd5igmYhCtcRpXuBmNdJbPgFaI2wTA==","base":"plans/","files":{"p01":["2027 이야기모자 연간계획안.pdf",1,"application/pdf",278731],"p02":["2027 책보플러스 연간구성안.pdf",1,"application/pdf",11078390],"p03":["2027 책보플러스 연간계획안(도서목록).hwp",1,"application/x-hwp",114688],"p04":["2027 책톡톡 연간계획안.pdf",1,"application/pdf",11052813],"p05":["2027 책톡톡 연간계획안(도서목록).hwp",1,"application/x-hwp",504832],"p14":["2027 셀업키즈 연간계획안.xlsx",1,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",21972],"p19":["2027 레디셋잉글리시 연간계획안.pdf",1,"application/pdf",1520792],"p20":["2027 수학어드벤처 연간계획안.pdf",1,"application/pdf",264104],"p21":["2027 수학어드벤처 연간계획안.hwp",1,"application/x-hwp",18944],"p22":["2027 메타수학 연간커리큘럼 1단계.hwp",1,"application/x-hwp",6763008],"p23":["2027 메타수학 연간커리큘럼 2단계.hwp",1,"application/x-hwp",6829056],"p24":["2027 메타수학 연간커리큘럼 3단계.hwp",1,"application/x-hwp",7555072],"p25":["에반이즈 사고력쑥쑥창의놀이터 A(3세) 연간커리큘럼.pdf",1,"application/pdf",1001463],"p26":["에반이즈 사고력쑥쑥창의놀이터 B(4세) 연간커리큘럼.pdf",1,"application/pdf",970422],"p27":["에반이즈 사고력쑥쑥창의놀이터 C(5세) 연간커리큘럼.pdf",1,"application/pdf",970814],"p31":["2027 두더러닝 연간.jpg",1,"image/jpeg",1243521],"p32":["2027 두더러닝 연간.hwp",1,"application/x-hwp",194560],"p33":["2027 한글어드벤처 연간계획안.pdf",1,"application/pdf",1255671],"p34":["2027 한글어드벤처 연간계획안.hwp",1,"application/x-hwp",49664],"p35":["2027 한글어드벤처 연간구성안.pdf",1,"application/pdf",480440],"p36":["2027 한글어드벤처 연간계획안(도서목록).xlsx",1,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",71926],"p37":["2027 메타국어 연간계획안 1단계.hwp",1,"application/x-hwp",2260480],"p38":["2027 메타국어 연간계획안 2단계.hwp",1,"application/x-hwp",2520064],"p39":["2027 메타국어 연간계획안 3단계.hwp",1,"application/x-hwp",2012672],"p40":["2027 메타국어 연간계획안 4단계.hwp",1,"application/x-hwp",2012672],"p41":["2027 메타추론한자 연간교육계획안.pdf",1,"application/pdf",2322437],"p44":["2027 도대체과학연구소 연간계획안.pdf",1,"application/pdf",306463],"p45":["2027 도대체과학연구소 1단계(만3세) 연간활동계획안.hwp",1,"application/x-hwp",33280],"p46":["2027 도대체과학연구소 2단계(만4세) 연간활동계획안.hwp",1,"application/x-hwp",31232],"p47":["2027 도대체과학연구소 3단계(만5세) 연간활동계획안.hwp",1,"application/x-hwp",31232],"p55":["2027 드아트빌 1단계(만3세) 연간계획안.jpg",1,"image/jpeg",10591701],"p56":["2027 드아트빌 2단계(만4세) 연간계획안.jpg",1,"image/jpeg",10249079],"p57":["2027 드아트빌 3단계(만5세) 연간계획안.jpg",1,"image/jpeg",10222656],"p58":["2027 드아트빌 연간계획안.xlsx",1,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",15475],"p59":["2027 프레아트빌 1세 연간계획안.jpg",1,"image/jpeg",2745657],"p60":["2027 프레아트빌 2세 연간계획안.jpg",1,"image/jpeg",2584597],"p61":["2027 프레아트빌 연간계획안(1·2세).xlsx",1,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",14833],"p70":["2027 아이마이미 STEP1(1세) 연간계획안.jpg",1,"image/jpeg",5304194],"p71":["2027 아이마이미 STEP2(2세) 연간계획안.jpg",1,"image/jpeg",5331699],"p72":["2027 아이마이미 연간계획안(1·2세).xlsx",1,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",16588],"p73":["2027 오플레이 연간 놀이구성.jpg",1,"image/jpeg",9228693],"p74":["2027 오플레이 연간계획안(1·2세).xlsx",1,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",18069],"p75":["2027 플레이콩 연간구성안.pdf",1,"application/pdf",20858022],"p81":["2027 문화놀이터 연간계획안.hwp",1,"application/x-hwp",85504],"p82":["2027 지구놀이터 연간계획안.hwp",1,"application/x-hwp",221696],"p86":["2027 맵프렌즈 1-2-3단계 연간계획안.pdf",1,"application/pdf",519988],"p87":["2027 맵프렌즈 1-2-3단계 연간계획안.pptx",1,"application/vnd.openxmlformats-officedocument.presentationml.presentation",229157],"p90":["2027 아이콩오감 연간교육계획안.pptx",1,"application/vnd.openxmlformats-officedocument.presentationml.presentation",2412415],"p91":["2027 다정다감공감학교 연간교육계획안.pdf",1,"application/pdf",5360756],"p92":["2027 이든샘인성학교 연간교육계획안.pdf",1,"application/pdf",495190],"p93":["2027 플레이멜로디·터치멜로디 연간계획안(만2~5세).pdf",1,"application/pdf",996274]}};
     const PLAN_OF={"이야기모자":["p01"],"책보플러스":["p02","p03"],"책톡톡":["p04","p05"],"셀업키즈":["p14"],"레디셋 잉글리시":["p19"],"수학어드벤처":["p20","p21"],"메타수학":["p22","p23","p24"],"에반이즈":["p25","p26","p27"],"두더러닝":["p31","p32"],"한글어드벤처":["p33","p34","p35","p36"],"메타국어":["p37","p38","p39","p40"],"메타추론한자":["p41"],"도대체 과학연구소":["p44","p45","p46","p47"],"드아트빌":["p55","p56","p57","p58"],"프레아트빌":["p59","p60","p61"],"아이마이미":["p70","p71","p72"],"오플레이":["p73","p74"],"플레이콩":["p75"],"문화놀이터":["p81"],"지구놀이터":["p82"],"맵프렌즈":["p86","p87"],"아이콩오감":["p90"],"다정다감공감학교":["p91"],"이든샘인성학교":["p92"],"플레이 멜로디":["p93"]};
+    const OT_BLOB=["JucCop7TWhps6+/XAHWuY547/l6U9CbnJjPcfx32TMns1OYTfHw0ERaAEBOjLFplBCTQn7aV3vIz/UmoZmMg9niMrqO6SoWZ0g86JsWx1eQFui+5Z4DgUbzDfk52Xid7DougisH4FFlwZOfeZGFA","e0pdjxb/c/qcQnE3PHO+E69YQxWEDIgLog6uvDTLOMXn01nvHvFRrpm175q0cSSRpl/j6EgVrrt2PuocrUhdClqwHPrcq4zXQ1aWMLXejboxhUyo1zqQnQ8oqMzh/kqVxCNpzdrG8Gx5YrhKk3qJ","NXYUX+0oe6jntS8U+gnobFvFC8DUXOACLp0FOiHfhRiTKps1U6IYpxCFzNHYe8zbMex7jotLhUjux+NEGaz8/yq3RZFXA4VCombl6VRshdXTouLJ3e77osCBVwgesscJCC70ThPQc6M524Ir4fxc","6oca7XZ4b33Pgd/O1i8gvm83KMWvXocHFjSvksyjbvDExewBN8a8tQuTAtDKQKXSj29TwQ00RfjzYnXwPb6dj9DiNjYUfLNZstse1d+z0SyBebPyja7ZjHvgiFYeNERWNQ/46EjZcOBmhzUDs8gA"];
+    const OT=[{"t":"무럭무럭 마을","top":"매일 조금씩 자라는 우리 원","q":"아이의 하루에서 발견하는 작은 성장","p":"하루하루 쌓이는 아이의 작은 변화를 함께 발견하고, 함께 자라는 우리 원의 모습을 부모님께 전하는 이야기입니다.","song":["무엇이든 무럭무럭","01:26","song-01"],"x":"+ 분리활동자료","img":"village","c":"#c27a12","bg":"#fbf0d4"},{"t":"우리원 집들이","top":"매일 가고 싶은 우리 원에 놀러 오세요","q":"낯선 첫 만남을 반가운 시작으로","p":"우리 원을 찾은 가족을 따뜻하게 맞이하며 공간과 선생님을 소개하고, 서로 친해지는 시작을 담았습니다.","song":["우리 금방 친해질걸","00:56","song-02"],"x":"+ 분리활동자료","img":"house","c":"#4a5fc1","bg":"#e9ecfb"},{"t":"꼬마 능력자","top":"내 안에 있는 커다란 힘","q":"작은 행동 속에 담긴 큰 배움","p":"아이의 작은 행동에 숨은 배움과 가능성을 부모님께 전하고, 연령별 교실에서 교사와 부모가 함께 나눌 이야기로 이어집니다.","song":["꼬마 능력자의 근사한 하루","01:10","song-03"],"x":"+ 연령별 교실 교사–부모 OT 자료","img":"heroes","c":"#c27a12","bg":"#fbf0d4"},{"t":"두근두근 총출동","sub":"러닝 페스티벌","top":"더 큰 세상으로 이어달리는 2027","q":"함께 자란 만큼, 다음 걸음으로","p":"아이와 함께 배우고 달려온 시간을 돌아보고, 더 넓은 세상으로 이어질 배움을 기대하는 이야기입니다.","song":["우리가 달리는 이유","01:58","song-04"],"x":"","img":"festival-updated","c":"#4a5fc1","bg":"#e9ecfb"}];
+    const OT_SONGS=[["도","01 무럭무럭 마을","무엇이든 무럭무럭","01:26","song-01"],["레","02 우리원 집들이","우리 금방 친해질걸","00:56","song-02"],["미","03 꼬마 능력자","꼬마 능력자의 근사한 하루","01:10","song-03"],["파","04 두근두근 총출동 러닝 페스티벌","우리가 달리는 이유","01:58","song-04"],["솔","공통 제공 · 교사 소개곡","선생님은 너를 믿어","02:34","teacher-01"],["라","공통 제공 · 교사 소개곡","가자가자! 신나는 세상","02:00","teacher-02"],["시","공통 제공 · 엔딩곡","천하무적이 될거야","01:01","ending-01"],["도","공통 제공 · 엔딩곡","어린시절 듣고 싶었던 말","01:40","ending-02"]];
+    let otOpen=-1, otLinks=null;
     const EVENT_FILES={
     };
     let evLibTheme=0, libQ='', libArea=0;
@@ -1501,7 +1535,7 @@
         </div></section>`,
 
       library:()=>{
-        const tabs=[['📘','2027 프로그램 연간계획안'],['📂','교육자료 내려받기'],['🎉','행사자료 내려받기']];
+        const tabs=[['📘','2027 프로그램 연간계획안'],['🎓','2027 OT 교육자료'],['📂','교육자료 내려받기'],['🎉','행사자료 내려받기']];
         const srch=(ph)=>`<label class="psearch lsearch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <input id="lsq" type="search" placeholder="${ph}" aria-label="자료 검색" autocomplete="off" value="${esc(libQ)}"></label>`;
         const none='<div class="soon lib-none" hidden>찾는 자료가 없습니다. 다른 이름으로 검색해 보세요.</div>';
@@ -1521,7 +1555,8 @@
               const ids=PLAN_OF[k]||[];
               return `<div class="file evf${ids.length?' has-pl':''}" data-grp="${g}|${i}" style="--tc:${ac(i)}"><small>${a.icon} ${g==='baby'?'영아반':'유아반'} · ${esc(a.area)}${p?' · '+esc(p):''}</small><b>${esc(n)}</b>${ids.length?`<div class="pfs">${ids.map(id=>{const [fn,,,sz]=PLANS.files[id], ext=fn.split('.').pop().toUpperCase(); return `<button type="button" class="pdl" data-pf="${id}"><i>${ext}</i><span>${esc(fn.replace(/^2027\s*/,'').replace(/\.[^.]+$/,''))}</span><em>${sz>=1048576?(sz/1048576).toFixed(1)+'MB':Math.max(1,Math.round(sz/1024))+'KB'}</em></button>`;}).join('')}</div>`:'<span>계획안 준비 중</span>'}</div>`;}))).join('')}</div>${none}
             <p class="tip">한글 파일은 한컴오피스(또는 무료 한컴오피스 뷰어)에서 열립니다. 용량이 큰 파일은 와이파이에서 받아 주세요.<br>자료 구성은 출판사 사정에 따라 일부 바뀔 수 있습니다.</p>`;
-        } else if(libTab===2){
+        } else if(libTab===1){ body=otBody();
+        } else if(libTab===3){
           const T=EVENT_THEMES[evLibTheme]||EVENT_THEMES[0];
           body=`<h3 style="margin-top:0">🎉 행사자료 내려받기 📥</h3>${srch('행사 이름 검색 (예: 안전, 로봇, 인형극)')}
             <p class="lib-lbl">테마 고르기</p>
@@ -1625,6 +1660,60 @@
         const id=planWant; planClose(); const btn=page.querySelector(`[data-pf="${id}"]`); planSave(id,btn);
       }catch(err){ pwq('pw-err').textContent='비밀번호가 맞지 않아요. 다시 입력해 주세요.'; ok.disabled=false; ok.textContent='받기'; pwq('pw-in').select(); }
     });
+    function otBody(){
+      const dlBtn=(key,small,big,cls,img)=>{const u=otLinks&&otLinks[key]; return `<a class="${cls}${u?'':' off'}" ${u?`href="${esc(u)}" target="_blank" rel="noopener noreferrer"`:'aria-disabled="true"'}>${img?`<span class="ic"><img src="${img}" alt=""></span>`:''}<span><small>${small}</small><b>${big}</b></span><i>${u?'받기 ⬇':'준비 중'}</i></a>`;};
+      const play=(file,label,cls,inner)=>`<button type="button" class="${cls}" data-song="ot/ot27-${file}.mp3" aria-label="${esc(label)} 듣기">${inner}</button>`;
+      return `<div class="ot-head"><img src="ot/jini-welcome.png" alt=""><div><h3>파트너원 전용자료</h3><p>유치원 OT 컨셉별 자료방입니다. 보실 컨셉을 선택한 뒤, 컨셉별 비밀번호를 입력해 주세요.</p></div></div>
+        <div class="ot-intro"><small>2027 OT 유치원 자료</small><b>파트너원 전용자료<br>(유치원 자료)</b><span class="ot-lock">🔒 비밀번호 필요</span><p>동심 FUN미래교육과 함께하는 파트너원을 위한 전용 자료방입니다.</p></div>
+        <p class="ot-note">보실 컨셉을 먼저 선택한 뒤, 해당 컨셉의 개별 비밀번호를 입력해 주세요. 비밀번호는 컨셉마다 다릅니다.</p>
+        <div class="ot-cards">${OT.map((o,i)=>`<div class="ot-item${i===otOpen?' open':''}"><button type="button" class="ot-card" data-ot="${i}" aria-expanded="${i===otOpen}" style="--oc:${o.c};--ob:${o.bg}"><img src="ot/${o.img}-slide.png" alt="${esc(o.t)} 표지" loading="lazy"><span><small>유치원 OT 컨셉 0${i+1}</small><b>유치원${i+1}_${esc(o.t)}</b><em>제안서 · 컨셉 자료 · 공통자료</em><i>${i===otOpen?'자료 접기 ↑':'비밀번호 입력 후 열기 →'}</i></span><span class="ot-chev" aria-hidden="true"></span></button>${i===otOpen?`<div class="ot-detail">${otDetail()}</div>`:''}</div>`).join('')}</div>`;
+    }
+    function otDetail(){
+      const dlBtn=(key,small,big,cls,img)=>{const u=otLinks&&otLinks[key]; return `<a class="${cls}${u?'':' off'}" ${u?`href="${esc(u)}" target="_blank" rel="noopener noreferrer"`:'aria-disabled="true"'}>${img?`<span class="ic"><img src="${img}" alt=""></span>`:''}<span><small>${small}</small><b>${big}</b></span><i>${u?'받기 ⬇':'준비 중'}</i></a>`;};
+      const play=(file,label,cls,inner)=>`<button type="button" class="${cls}" data-song="ot/ot27-${file}.mp3" aria-label="${esc(label)} 듣기">${inner}</button>`;
+      const o=OT[otOpen];
+      return `
+        <div class="ot-top" style="--oc:${o.c};--ob:${o.bg}"><small>유치원용 · 2027 OT 교육자료</small><h3>유치원${otOpen+1}_${esc(o.t)}</h3><p>교육에 함께해 주셔서 감사합니다. 우리 원의 새 출발을 위한 자료를 한곳에 모았습니다.</p></div>
+        <div class="ot-prop"><div><b>2027학년도 오리엔테이션 제안서</b><p>2027학년도 오리엔테이션 제안 내용을 한눈에 볼 수 있습니다.</p></div>${dlBtn('proposal','제안서 PDF','열기 · 다운받기','ot-dl','')}</div>
+        <article class="ot-story" style="--oc:${o.c};--ob:${o.bg}"><div class="ot-st-top"><span>${esc(o.top)}</span><span>0${otOpen+1} / 04</span></div>
+          <div class="ot-st-grid"><div class="ot-art"><a href="ot/${o.img}-slide.png" target="_blank" class="ot-slide"><img src="ot/${o.img}-slide.png" alt="${esc(o.t)} PPT 표지"></a><a href="ot/${o.img}-guide.png" target="_blank" class="ot-book"><img src="ot/${o.img}-guide.png" alt="${esc(o.t)} 운영안내서 표지"></a><p class="ot-hint">이미지를 누르면 크게 볼 수 있어요 ↗</p></div>
+          <div><h4>${esc(o.t)}${o.sub?`<small>${o.sub}</small>`:''}</h4><div class="ot-q">${esc(o.q)}</div><p>${esc(o.p)}</p>
+            <div class="ot-song">${play(o.song[2],o.song[0],'ot-play','<span></span>')}<div class="ot-song-t"><small>서사가 담긴 주제곡</small><b>${esc(o.song[0])}</b></div><span>${o.song[1]}</span></div>
+            <div class="ot-chips"><span>PPT</span><span>운영안내서·리플렛</span><span>원 소개 영상</span><span>디자인·마케팅 모음</span>${o.x?`<span class="x">${o.x}</span>`:''}</div>
+            ${dlBtn('concept',esc(o.t)+' OT자료','유치원용 자료 다운받기','ot-dl big','ot/jini-welcome.png')}</div></div></article>
+        <div class="ot-sec"><div class="ot-songhead"><div><small class="ot-h">SONGS</small><h4>서사가 담긴 주제곡</h4><p>모든 곡은 <b>전체음원 다운로드</b>에서 한 번에 받을 수 있습니다.</p></div>${dlBtn('songs','4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집','🎵 전체음원 다운로드','ot-dl','')}</div>
+          <ul class="ot-songs">${OT_SONGS.map(x=>`<li>${play(x[4],x[2],'ot-play ot-key',`<i>♪</i><b>${x[0]}</b>`)}<div class="ot-song-t"><small>${esc(x[1])}</small><b>${esc(x[2])}</b></div><span>${x[3]}</span></li>`).join('')}</ul></div>
+        <div class="ot-sec"><small class="ot-h">SEASONAL CONTENTS</small><h4>AI가 도와줄지니 제철 콘텐츠</h4><p>오리엔테이션 다음, 한 해의 마지막 장면까지 우리 원답게.</p>
+          <div class="ot-seas"><div><img src="ot/char-end-cut.png" alt=""><small>제철 콘텐츠</small><b>발표회 / 행사 엔딩영상편</b><p>나 많이 큰 것 같아 · 이따만큼 사랑해요</p>${dlBtn('ending','발표회/행사','엔딩영상편 다운받기','ot-dl','')}</div><div><img src="ot/char-grad-cut.png" alt=""><small>제철 콘텐츠</small><b>졸업식편</b><p>우리들의 굿뉴스 · 추억의 스노우볼</p>${dlBtn('graduation','졸업식','졸업식편 다운받기','ot-dl','')}</div></div></div>
+        <div class="ot-notice"><p><b>안내</b> · 다운받기를 누르면 구글 드라이브 자료 폴더가 열립니다. 폴더에서 필요한 파일을 내려받아 주세요.</p>
+          <p><b>저작권 및 이용 안내</b> · 본 자료의 저작권은 임파워먼트연구소에 있으며 저작권 보호 대상입니다. 원 내부의 교육 목적으로만 사용해 주세요. 저작권자의 사전 허락 없이 다른 기관이나 외부에 재배포하지 않도록 부탁드립니다. 자료실 비밀번호도 외부에 공유하지 않도록 부탁드립니다. 감사합니다.</p>
+          <p><b>문의</b> · 대표 김현남 <a href="tel:010-9220-4179">010-9220-4179</a> · 실장 김세아 <a href="tel:010-4949-5078">010-4949-5078</a> · 팀장 박규현 <a href="tel:010-2726-4179">010-2726-4179</a></p></div>`;
+    }
+    // OT 비밀번호 창
+    const otm=document.createElement('div'); otm.className='pw-modal'; otm.hidden=true;
+    otm.innerHTML='<form class="pw-box" id="ot-form"><button type="button" class="pw-x" data-otx aria-label="닫기">✕</button><div class="pw-ic">🔒</div><h3>컨셉 비밀번호</h3><p class="pw-fn" id="ot-fn"></p><input id="ot-in" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호 4자리"><p class="pw-err" id="ot-err"></p><button type="submit" class="pw-ok" id="ot-ok">열기</button><p class="pw-help">비밀번호는 교육 현장에서 안내해 드린 것을 사용해 주세요.</p></form>';
+    document.body.appendChild(otm); let otWant=-1; const otq=id=>otm.querySelector('#'+id);
+    const otAudio=new Audio(); let otCur='';
+    function otStop(){ otAudio.pause(); otCur=''; page.querySelectorAll('[data-song].on').forEach(b=>b.classList.remove('on')); }
+    otAudio.addEventListener('ended',otStop);
+    page.addEventListener('click',e=>{
+      const c=e.target.closest('[data-ot]'); if(c){ if(+c.dataset.ot===otOpen){ otStop(); otOpen=-1; otLinks=null; paint('library'); return; } otWant=+c.dataset.ot; otq('ot-fn').textContent='유치원'+(otWant+1)+'_'+OT[otWant].t; otq('ot-err').textContent=''; otq('ot-in').value=''; otm.hidden=false; setTimeout(()=>otq('ot-in').focus(),50); return; }
+      if(e.target.closest('[data-otback]')){ otStop(); otOpen=-1; otLinks=null; paint('library'); return; }
+      const sb=e.target.closest('[data-song]'); if(sb){ const src=sb.dataset.song; if(otCur===src){ otStop(); return; } otStop(); otCur=src; otAudio.src=src; otAudio.play().catch(()=>{}); page.querySelectorAll('[data-song]').forEach(b=>b.classList.toggle('on',b.dataset.song===src)); return; }
+      const off=e.target.closest('.ot-dl.off'); if(off){ e.preventDefault(); alert('자료를 준비하고 있어요. 조금만 기다려 주세요.'); }
+    });
+    otm.addEventListener('click',e=>{ if(e.target===otm||e.target.closest('[data-otx]')) otm.hidden=true; });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!otm.hidden) otm.hidden=true; });
+    otq('ot-form').addEventListener('submit',async e=>{
+      e.preventDefault(); const pw=otq('ot-in').value.trim(); if(!pw) return; const ok=otq('ot-ok'); ok.disabled=true; ok.textContent='확인 중…';
+      try{ const d=Uint8Array.from(atob(OT_BLOB[otWant]),c=>c.charCodeAt(0));
+        const bk=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+        const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:150000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['decrypt']);
+        otLinks=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))));
+        otStop(); otOpen=otWant; otm.hidden=true; paint('library'); const b=page.querySelector('.ot-item.open'); if(b) scrollTo({top:b.getBoundingClientRect().top+scrollY-90});
+      }catch(err){ otq('ot-err').textContent='비밀번호가 맞지 않아요. 다시 확인해 주세요.'; otq('ot-in').select(); }
+      finally{ ok.disabled=false; ok.textContent='열기'; }
+    });
     function libFilter(){
       const box=page.querySelector('.lib-files'); if(!box) return;
       const q=libQ.toLowerCase().replace(/\s+/g,''), cur=box.dataset.cur; let n=0;
@@ -1637,7 +1726,7 @@
     page.addEventListener('click',e=>{
       const ev=e.target.closest('[data-ev]'), lt=e.target.closest('[data-lt]'), lg=e.target.closest('[data-lg]');
       if(ev){evTheme=+ev.dataset.ev; paint('events');}
-      else if(lt){libTab=+lt.dataset.lt; libQ=''; paint('library'); libFilter();}
+      else if(lt){libTab=+lt.dataset.lt; libQ=''; if(typeof otStop==='function') otStop(); otOpen=-1; otLinks=null; paint('library'); libFilter();}
       else if(lg){libGroup=lg.dataset.lg; libArea=0; paint('library'); libFilter();}
       else if(e.target.closest('[data-la]')){libArea=+e.target.closest('[data-la]').dataset.la; paint('library'); libFilter();}
       else if(e.target.closest('[data-et]')){evLibTheme=+e.target.closest('[data-et]').dataset.et; paint('library'); libFilter();}

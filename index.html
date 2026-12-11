@@ -1588,7 +1588,7 @@
             <p class="tip">행사 안내문·활동지·가정통신문 등 행사 자료를 테마별로 올려 드립니다. 필요한 자료가 없으면 담당자에게 문의해 주세요.</p>`;
         } else body=`<h3 style="margin-top:0">${tabs[libTab][0]} ${tabs[libTab][1]}</h3><div class="soon">자료 준비 중 · 곧 이곳에 올라옵니다</div>`;
         return hero('RESOURCES','자료실','자료는 비밀번호 입력 후 내려받을 수 있습니다.<br>비밀번호는 담당자 또는 061-725-1922로 문의해 주세요.')+steps('library')+`
-          <section><div class="wrap"><div class="ltabs" id="lib-tabs">${tabs.map((t,i)=>`<button type="button" data-lt="${i}" class="${i===libTab?'on':''}"><span>${t[0]}</span>${t[1]}</button>`).join('')}</div>
+          <section><div class="wrap"><div class="ltabs" id="lib-tabs">${tabs.map((t,i)=>i===2?'':`<button type="button" data-lt="${i}" class="${i===libTab?'on':''}"><span>${t[0]}</span>${t[1]}</button>`).join('')}</div>
           <div class="box">${body}</div></div></section>`;
       }
     };

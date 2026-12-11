@@ -335,6 +335,26 @@
   .ot-seas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.ot-seas>div{background:#f7f8fc;border-radius:18px;padding:18px;text-align:center}.ot-seas img{height:150px;object-fit:contain;display:block;margin:0 auto 8px}.ot-seas small{color:var(--coral);font-weight:900;font-size:12px}.ot-seas b{display:block;font-size:17px;margin:2px 0}.ot-seas p{color:var(--sub);font-size:13.5px;margin-bottom:10px}
   .ot-notice{background:#f7f8fc;border-radius:18px;padding:18px 20px;font-size:13.5px;color:var(--sub);line-height:1.75}.ot-notice p+p{margin-top:8px}.ot-notice b{color:var(--ink)}.ot-notice a{color:var(--navy);font-weight:800}
   @media(max-width:760px){.ot-card,.ot-st-grid,.ot-songs,.ot-seas{grid-template-columns:1fr}.ot-card{gap:12px}}
+  /* 주제곡 목록 — 피아노 배경 */
+  .ot-sec .ot-songhead{align-items:center;gap:24px;margin-bottom:22px}
+  .ot-songhead h4{font-size:30px}
+  .ot-dl.ot-allsong{background:#12294A;border-radius:22px;padding:18px 22px;gap:14px;box-shadow:0 14px 30px rgba(18,41,74,.18);flex:0 1 520px}
+  .ot-dl.ot-allsong.off{background:#12294A}
+  .ot-dl.ot-allsong::before{content:'🎵';font-size:30px}
+  .ot-dl.ot-allsong small{font-size:13px;color:rgba(255,255,255,.75)}.ot-dl.ot-allsong b{font-size:19px;display:block;margin-top:2px}
+  .ot-dl.ot-allsong i{margin-left:auto;background:#F5C451;color:#12294A;font-weight:900;font-size:15px;padding:10px 18px;white-space:nowrap}
+  .ot-songs{display:block;border-radius:26px;padding:10px 32px;color:#fff;background:linear-gradient(90deg,rgba(8,12,26,.82) 0%,rgba(8,12,26,.66) 60%,rgba(8,12,26,.5) 100%),url(ot/songs-piano.jpg) center/cover no-repeat}
+  .ot-songs li{background:none;border-radius:0;padding:18px 0;gap:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+  .ot-songs li:last-child{border-bottom:0}
+  .ot-songs .ot-song-t{flex:1;min-width:0}
+  .ot-songs .ot-song-t small{color:rgba(255,255,255,.65);font-size:13px;font-weight:500}
+  .ot-songs .ot-song-t b{font-size:18px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .ot-songs li>span{color:#F5C451;font-weight:900;font-size:19px;white-space:nowrap}
+  .ot-songs .ot-key{width:46px;height:46px;background:#F5C451;color:#12294A;position:relative}
+  .ot-songs .ot-key i{font-size:15px;font-weight:900}.ot-songs .ot-key b{font-size:13px;font-weight:900;color:#12294A}
+  .ot-songs .ot-key.hi::before{content:'';position:absolute;top:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#12294A}
+  .ot-songs .ot-key.on{background:#fff}.ot-songs .ot-key.on i{font-size:0}.ot-songs .ot-key.on i::after{content:'❚❚';font-size:11px;letter-spacing:-1px}
+  @media(max-width:760px){.ot-songs{padding:6px 16px;border-radius:22px}.ot-songs .ot-song-t b{font-size:16px}.ot-songs li>span{font-size:16px}.ot-sec .ot-songhead{flex-direction:column;align-items:stretch;gap:14px}.ot-dl.ot-allsong{flex:none;width:100%}}
   .pw-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,22,48,.55);display:grid;place-items:center;padding:20px}
   .pw-modal[hidden]{display:none}
   .pw-box{position:relative;width:min(380px,100%);background:#fff;border-radius:24px;padding:30px 26px 22px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.3)}
@@ -1681,8 +1701,8 @@
             <div class="ot-song">${play(o.song[2],o.song[0],'ot-play','<span></span>')}<div class="ot-song-t"><small>서사가 담긴 주제곡</small><b>${esc(o.song[0])}</b></div><span>${o.song[1]}</span></div>
             <div class="ot-chips"><span>PPT</span><span>운영안내서·리플렛</span><span>원 소개 영상</span><span>디자인·마케팅 모음</span>${o.x?`<span class="x">${o.x}</span>`:''}</div>
             ${dlBtn('concept',esc(o.t)+' OT자료','유치원용 자료 다운받기','ot-dl big','ot/jini-welcome.png')}</div></div></article>
-        <div class="ot-sec"><div class="ot-songhead"><div><small class="ot-h">SONGS</small><h4>서사가 담긴 주제곡</h4><p>모든 곡은 <b>전체음원 다운로드</b>에서 한 번에 받을 수 있습니다.</p></div>${dlBtn('songs','4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집','🎵 전체음원 다운로드','ot-dl','')}</div>
-          <ul class="ot-songs">${OT_SONGS.map(x=>`<li>${play(x[4],x[2],'ot-play ot-key',`<i>♪</i><b>${x[0]}</b>`)}<div class="ot-song-t"><small>${esc(x[1])}</small><b>${esc(x[2])}</b></div><span>${x[3]}</span></li>`).join('')}</ul></div>
+        <div class="ot-sec"><div class="ot-songhead"><div><small class="ot-h">SONGS</small><h4>서사가 담긴 주제곡</h4><p>모든 곡은 <b>전체음원 다운로드</b>에서 한 번에 받을 수 있습니다.</p></div>${dlBtn('songs','4가지 주제곡 · 교사 소개곡 2종 · 엔딩곡 2종 · OT 전곡 모음집','전체음원 다운로드','ot-dl ot-allsong','')}</div>
+          <ul class="ot-songs">${OT_SONGS.map((x,j)=>`<li>${play(x[4],x[2],'ot-play ot-key'+(j===7?' hi':''),`<i>♪</i><b>${x[0]}</b>`)}<div class="ot-song-t"><small>${esc(x[1])}</small><b>${esc(x[2])}</b></div><span>${x[3]}</span></li>`).join('')}</ul></div>
         <div class="ot-sec"><small class="ot-h">SEASONAL CONTENTS</small><h4>AI가 도와줄지니 제철 콘텐츠</h4><p>오리엔테이션 다음, 한 해의 마지막 장면까지 우리 원답게.</p>
           <div class="ot-seas"><div><img src="ot/char-end-cut.png" alt=""><small>제철 콘텐츠</small><b>발표회 / 행사 엔딩영상편</b><p>나 많이 큰 것 같아 · 이따만큼 사랑해요</p>${dlBtn('ending','발표회/행사','엔딩영상편 다운받기','ot-dl','')}</div><div><img src="ot/char-grad-cut.png" alt=""><small>제철 콘텐츠</small><b>졸업식편</b><p>우리들의 굿뉴스 · 추억의 스노우볼</p>${dlBtn('graduation','졸업식','졸업식편 다운받기','ot-dl','')}</div></div></div>
         <div class="ot-notice"><p><b>안내</b> · 다운받기를 누르면 구글 드라이브 자료 폴더가 열립니다. 폴더에서 필요한 파일을 내려받아 주세요.</p>

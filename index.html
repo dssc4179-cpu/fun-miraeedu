@@ -611,6 +611,13 @@
   .pm-files{display:grid;gap:8px}
   .pm-files a{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600}
   .pm-files a:hover{border-color:var(--gold)}
+  .pm-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .pd-g{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;align-content:start;background:#fafbff}
+  .pd-g>b{font-size:14px}
+  .pd-g a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:600;font-size:14px}
+  .pd-g a:hover{border-color:var(--gold)}
+  .pd-g small{color:var(--sub);white-space:nowrap}
+  .pd-promo,.pd-ref{background:#fff8ef}
   .pm-files small{color:var(--sub);font-weight:500;white-space:nowrap}
   .pm-note{margin-top:20px;background:#fff7e0;border-radius:12px;padding:12px 14px;font-size:14px;color:#7a5a00}
   .pm-vid{width:100%;max-height:60vh;border-radius:14px;background:#000;display:block}
@@ -1129,6 +1136,8 @@
     const DETAIL=window.PROGRAM_DETAIL||{};
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const key=n=>n.replace(/\s*\(Level A\)$/,'');
+// 교육프로그램 상세: 2026 연간계획안 · OT PPT (docs26/이름.pdf, 새 창에서 보기)
+const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"]],"젤리아이":[["ot","OT PPT","docs26/jelly-ot.pdf"]],"챗키드로":[["ot","OT PPT","docs26/chat-ot.pdf"]],"한글어드벤처":[["plan","연간계획안","docs26/hangul-plan.pdf"],["ot","OT PPT","docs26/hangul-ot.pdf"]],"수학어드벤처":[["plan","연간계획안","docs26/math-plan.pdf"],["ot","OT PPT","docs26/math-ot.pdf"]],"두더러닝":[["ot","OT PPT","docs26/doo-ot.pdf"]],"책톡톡":[["plan","연간계획안","docs26/talk-plan.pdf"],["ot","OT PPT","docs26/talk-ot.pdf"]],"책보플러스":[["plan","연간계획안","docs26/bobo-plan.pdf"],["ot","OT PPT","docs26/bobo-ot.pdf"]],"에반이즈":[["plan","연간계획안 (3세)","docs26/evan-plan-a.pdf"],["plan","연간계획안 (4세)","docs26/evan-plan-b.pdf"],["plan","연간계획안 (5세)","docs26/evan-plan-c.pdf"]],"맵프렌즈":[["plan","연간계획안","docs26/map-plan.pdf"],["ot","OT PPT","docs26/map-ot.pdf"]],"레디셋 잉글리시":[["plan","연간계획안","docs26/ready-plan.pdf"],["ot","OT PPT","docs26/ready-ot.pdf"]],"잉글리시 크레용":[["plan","연간계획안","docs26/crayon-plan.pdf"],["ot","OT PPT","docs26/crayon-ot.pdf"]],"도대체 과학연구소":[["plan","연간계획안","docs26/sci-plan.pdf"],["ot","OT PPT","docs26/sci-ot.pdf"]],"드아트빌":[["ot","OT PPT","docs26/deart-ot.pdf"]],"아이드럼":[["ot","아이드럼 OT PPT","docs26/drum-ot.pdf"],["ot","아이피아노 OT PPT","docs26/piano-ot.pdf"]],"아이콩오감":[["plan","연간계획안","docs26/ikong-plan.pdf"],["ot","OT PPT","docs26/ikong-ot.pdf"]],"플레이콩":[["plan","연간계획안","docs26/playkong-plan.pdf"],["ot","OT PPT","docs26/playkong-ot.pdf"]],"오플레이":[["ot","OT PPT","docs26/oplay-ot.pdf"]],"아이마이미":[["ot","OT PPT","docs26/imime-ot.pdf"]],"프레아트빌":[["ot","OT PPT","docs26/preart-ot.pdf"]],"버블버블키즈":[["ot","OT PPT","docs26/bubble-ot.pdf"]]};
     const asset=u=>{u=String(u).split('?')[0]; return /^(jb|hope|fun|parent)\//.test(u)?u:'assets/'+u;};
     // 카드 표지: 데이터에 cover:'경로'가 있으면 그 사진, 없으면 안내 사진 첫 장
     function card(n,a){
@@ -1172,6 +1181,8 @@
       if(!d.vidFirst) parts.push(acts);
       const files=(d.provided||[]).filter(f=>f.href);
       if(files.length) parts.push(`<h4>📂 ${esc(d.hFiles||'자료 다운로드')}</h4><div class="pm-files">${files.map(f=>`<a href="${esc(/^https?:/.test(f.href)?f.href:asset(f.href))}" target="_blank" rel="noopener" download="${esc(f.name||'')}"><span>📄 ${esc(f.label)}</span><small>${esc(f.desc||f.ext||'')}</small></a>`).join('')}</div>`);
+      const docs=PROG_DOCS[key(n)]||[];
+      if(docs.length) parts.push(`<h4>📑 2026 프로그램 자료</h4><div class="pm-docs">${[['plan','📅','연간계획안','PDF'],['ot','🎓','OT PPT','PDF'],['promo','🎬','홍보영상','영상'],['ref','📺','참고영상','영상']].map(([t,ic,h,ty])=>{const g=docs.filter(x=>x[0]===t); return g.length?`<div class="pd-g pd-${t}"><b>${ic} ${h}</b>${g.map(x=>`<a href="${esc(x[2])}" target="_blank" rel="noopener"><span>${esc(x[1])}</span><small>${ty} 보기 ↗</small></a>`).join('')}</div>`:'';}).join('')}</div>`);
       if(d.note) parts.push(`<div class="pm-note">${esc(d.note)}</div>`);
       parts.push(`<div class="pm-acts"><a class="btn kbtn" href="#/contact">💬 이 프로그램 상담하기</a></div></div>`);
       box.innerHTML=parts.join('');

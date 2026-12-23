@@ -567,11 +567,12 @@
   .pgrid.cov{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
   .pcard.ccard{align-items:stretch;justify-content:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:14px;transition:box-shadow .15s,transform .15s,border-color .15s}
   .pcard.ccard:hover{border-color:var(--gold);box-shadow:0 12px 28px rgba(21,34,72,.1);transform:translateY(-3px)}
-  .ccard .top{display:grid;grid-template-columns:1fr 118px;gap:12px;align-items:start}
-  .ccard .ttl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+  .ccard{min-width:0}.ccard ul{grid-template-columns:minmax(0,1fr)}
+  .ccard .top{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:12px;align-items:start}
+  .ccard .ttl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
   .ccard .ttl .ic{grid-row:span 2;font-size:34px;line-height:1}
   .ccard .pillc{justify-self:start;background:#e6f3ec;color:var(--green);font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
-  .ccard .ttl b{font-size:20px;letter-spacing:-.03em;line-height:1.25;word-break:keep-all}
+  .ccard .ttl b{font-size:20px;letter-spacing:-.03em;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
   .ccard .cv{display:flex;flex-direction:column;gap:8px;align-items:stretch}
   .ccard .cv .img{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#eef2fb;box-shadow:0 6px 16px rgba(21,34,72,.14);display:grid;place-items:center;font-size:40px}
   .ccard .cv img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -582,8 +583,23 @@
   .ccard ul{list-style:none;display:grid;gap:5px}
   .ccard li{position:relative;padding-left:16px;font-size:14px;color:#3a4260;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ccard li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green)}
-  @media(max-width:600px){.pgrid.cov{grid-template-columns:1fr}.ccard .top{grid-template-columns:1fr 100px}}
+  @media(max-width:600px){.pgrid.cov{grid-template-columns:minmax(0,1fr)}.ccard .top{grid-template-columns:minmax(0,1fr) 100px}}
   .pcard .badge{font-size:11px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+
+  /* 프로그램 공유하기 */
+  .sh-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+  .sh-b svg{width:15px;height:15px;flex:none}
+  .ccard .cv .sh-b{border:1.5px solid #cfe6da;background:#eef8f2;color:var(--green)}
+  .ccard .cv .sh-b:hover{background:var(--green);border-color:var(--green);color:#fff}
+  .pcard .pc-r{display:flex;align-items:center;gap:12px}
+  .pcard .pc-r .sh-b{border:1.5px solid #cfe6da;background:#eef8f2;color:var(--green);border-radius:10px;padding:7px 12px}
+  .pm-sh{position:absolute;top:16px;right:66px;height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+  .pm-sh:hover{background:rgba(255,255,255,.34)}
+  .pm-head .cat{max-width:calc(100% - 160px)}
+  .pm-acts .sh-b{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:12px 22px;font-size:15px}
+  .pe-ft .sh-b{margin-left:auto;margin-right:8px;border:1.5px solid var(--c);background:#fff;color:var(--c);padding:7px 12px;border-radius:99px}
+  .sh-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:300;width:max-content;max-width:calc(100vw - 32px);background:#152248;color:#fff;border-radius:14px;padding:13px 20px;font-size:14.5px;font-weight:700;line-height:1.5;text-align:center;word-break:keep-all;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .sh-toast.on{opacity:1;transform:translate(-50%,0)}
 
   /* program detail modal */
   .pm{position:fixed;inset:0;z-index:100;background:rgba(15,22,45,.6);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:30px 14px 120px}
@@ -1032,6 +1048,7 @@
 <script src="programs-data-hope.js"></script>
 <script src="programs-data-fun.js"></script>
 <script src="programs-data-parent.js"></script>
+<script src="programs-share.js"></script>
 <script src="books-data.js"></script>
 <script>
   // 눈 내리는 효과
@@ -1042,6 +1059,32 @@
     s.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s;opacity:${.4+Math.random()*.6}`;
     snow.appendChild(s);
   }
+  // ── 프로그램 공유하기 ── 주소 이름은 programs-share.js, 공유 페이지는 p 폴더
+  const SLUG=window.PROGRAM_SLUG||{};
+  const slugOf=n=>SLUG[String(n).replace(/\s*\(Level A\)$/,'')];
+  const nameOf=s=>Object.keys(SLUG).find(n=>SLUG[n]===s);
+  const shareBtn=(n,cls='',label='공유하기')=>slugOf(n)?`<button class="sh-b ${cls}" type="button" data-share="${slugOf(n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>${label}</button>`:'';
+  function shareToast(t){
+    let el=document.querySelector('.sh-toast'); if(!el){el=document.createElement('div'); el.className='sh-toast'; el.setAttribute('role','status'); document.body.appendChild(el);}
+    el.textContent=t; void el.offsetWidth; el.classList.add('on'); clearTimeout(shareToast.t); shareToast.t=setTimeout(()=>el.classList.remove('on'),3200);
+  }
+  async function copyText(t){
+    try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+    const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;top:0;opacity:0'; document.body.appendChild(a); a.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} a.remove(); return ok;
+  }
+  async function shareProgram(slug){
+    const n=nameOf(slug), url=location.origin+'/p/'+slug+'/';
+    // 휴대폰은 카카오톡·문자 고르는 창, 컴퓨터는 링크 복사
+    if(navigator.share&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+      try{ await navigator.share({title:n+' | 동심 FUN미래교육',url}); return; }catch(e){ if(e.name==='AbortError') return; }
+    }
+    if(await copyText(url)) shareToast('🔗 '+n+' 링크를 복사했어요. 카카오톡이나 문자에 붙여넣기 해 주세요.');
+    else prompt('아래 주소를 복사해 주세요.',url);
+  }
+  // 카드 전체를 누르면 상세 창이 열리므로, 공유 버튼은 그보다 먼저 받아요
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-share]'); if(!b) return; e.stopPropagation(); shareProgram(b.dataset.share);},true);
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-share]')) e.stopPropagation();},true);
   // 교육 프로그램 목록 — 여기에 프로그램 이름을 추가하면 사이트에 바로 반영돼요
   // isNew: true 인 영역에는 NEW 표시가 붙어요
   const PROGRAMS={
@@ -1152,22 +1195,22 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
         const pts=((d.strengths||[]).length?d.strengths:(d.structure||[]).map(s=>s[0])).slice(0,4);
         return `<div class="ccard pcard has" data-p="${esc(n)}" tabindex="0" role="button">
           <div class="top"><div class="ttl"><span class="ic">${a.icon}</span><span class="pillc">${esc(a.area)}</span><b>${esc(n)}</b></div>
-            <div class="cv"><div class="img">${cov?`<img src="${esc(asset(cov))}" alt="${esc(n)} 표지" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight)this.classList.add('wide')">`:a.icon}</div><button type="button">자세히 보기</button></div></div>
+            <div class="cv"><div class="img">${cov?`<img src="${esc(asset(cov))}" alt="${esc(n)} 표지" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight)this.classList.add('wide')">`:a.icon}</div><button type="button">자세히 보기</button>${shareBtn(n)}</div></div>
           <div class="d">${esc(d.desc)}</div>
           ${pts.length?`<ul>${pts.map(s=>`<li title="${esc(s)}">${esc(s)}</li>`).join('')}</ul>`:''}</div>`;
       }
-      if(!d) return `<div class="pcard"><b>${esc(n)}</b><a href="#/contact">상담하기 →</a></div>`;
+      if(!d) return `<div class="pcard"><b>${esc(n)}</b><span class="pc-r">${shareBtn(n)}<a href="#/contact">상담하기 →</a></span></div>`;
       const extra=[(d.imgs||[]).length?'사진 '+d.imgs.length:'',(d.yt||d.mp4)?'영상':'',(d.provided||[]).length?'자료':''].filter(Boolean).map(t=>`<span class="badge">${t}</span>`).join(' ');
       return `<div class="pcard has" data-p="${esc(n)}" tabindex="0" role="button"><b>${esc(n)}</b><p>${esc(d.desc)}</p>
         <div class="row"><span>${extra}</span><button class="more" type="button">자세히 보기 →</button></div></div>`;
     }
     const pm=document.getElementById('pm'), box=document.getElementById('pm-box');
     function openDetail(n){
-      const d=DETAIL[key(n)]; if(!d) return;
+      const d=DETAIL[key(n)]||(slugOf(n)?{cat:'교육프로그램',desc:'수업 구성과 자료는 상담으로 자세히 안내해 드립니다.'}:null); if(!d) return;
       const imgs=(d.imgs||[]);
       const parts=[];
       parts.push(`<div class="pm-head" style="background:${esc(d.c||'#1f3170')}">
-        <button class="pm-x" type="button" aria-label="닫기">✕</button>
+        <button class="pm-x" type="button" aria-label="닫기">✕</button>${shareBtn(n,'pm-sh')}
         <span class="cat">${esc(d.cat)}</span>
         <h3 id="pm-title">${esc(n)}</h3>
         ${d.tag?`<div class="pm-tag">${esc(d.tag)}</div>`:''}
@@ -1189,13 +1232,15 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
       const docs=PROG_DOCS[key(n)]||[];
       if(docs.length) parts.push(`<h4>📑 2026 프로그램 자료</h4><div class="pm-docs">${[['plan','📅','연간계획안','PDF'],['ot','🎓','OT PPT','PDF'],['promo','🎬','홍보영상','영상'],['ref','📺','참고영상','영상']].map(([t,ic,h,ty])=>{const g=docs.filter(x=>x[0]===t); return g.length?`<div class="pd-g pd-${t}"><b>${ic} ${h}</b>${g.map(x=>`<a href="${esc(x[2])}" target="_blank" rel="noopener"><span>${esc(x[1])}</span><small>${ty} 보기 ↗</small></a>`).join('')}</div>`:'';}).join('')}</div>`);
       if(d.note) parts.push(`<div class="pm-note">${esc(d.note)}</div>`);
-      parts.push(`<div class="pm-acts"><a class="btn kbtn" href="#/contact">💬 이 프로그램 상담하기</a></div></div>`);
+      parts.push(`<div class="pm-acts"><a class="btn kbtn" href="#/contact">💬 이 프로그램 상담하기</a>${shareBtn(n,'','이 프로그램 공유하기')}</div></div>`);
       box.innerHTML=parts.join('');
       pm.classList.add('open'); document.body.style.overflow='hidden'; pm.scrollTop=0;
       box.querySelector('.pm-x').focus();
     }
     window.openProgram=openDetail;   // 교육연수(부모교육) 카드에서도 같은 상세 창을 씁니다
-    function closeDetail(){pm.classList.remove('open'); document.body.style.overflow='';}
+    function closeDetail(moved){pm.classList.remove('open'); document.body.style.overflow='';
+      // 공유 주소로 들어온 창을 닫으면 주소도 목록으로 돌려놔요
+      const m=moved!==true&&location.hash.match(/^#\/(programs|training)\/([\w-]+)$/); if(m&&nameOf(m[2])){ history.replaceState(null,'','#/'+m[1]); document.title=(m[1]==='training'?'교육연수':'교육프로그램')+' | 동심 FUN미래교육'; }}
     list.addEventListener('click',e=>{const c=e.target.closest('.pcard.has'); if(c) openDetail(c.dataset.p);});
     list.addEventListener('keydown',e=>{const c=e.target.closest('.pcard.has'); if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); openDetail(c.dataset.p);}});
     pm.addEventListener('click',e=>{
@@ -1204,7 +1249,7 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
       if(nav){const g=document.getElementById('pm-gal'); g.scrollBy({left:g.clientWidth*0.85*nav.dataset.dir,behavior:'smooth'});}
     });
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pm.classList.contains('open')) closeDetail();});
-    window.addEventListener('hashchange',()=>{if(pm.classList.contains('open')) closeDetail();});
+    window.addEventListener('hashchange',()=>{if(pm.classList.contains('open')) closeDetail(true);});
     document.querySelectorAll('.ptab').forEach(t=>t.addEventListener('click',()=>{
       document.querySelectorAll('.ptab').forEach(x=>x.classList.toggle('on',x===t));
       group=t.dataset.g; filter=null; render();
@@ -1551,7 +1596,7 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
               <div class="pe-grid">${g.items.map(n=>{const d=DETAIL[n]||{};return `<article class="pe-card" data-pp="${esc(n)}" tabindex="0" role="button">
                 <div class="pe-cv"><img src="${esc(d.cover||'')}" alt="${esc(n)} 소개 이미지" loading="lazy">${d.yt?'<span class="pe-play">▶</span>':''}</div>
                 <div class="pe-b"><span class="pe-badge">${esc(d.badge||d.cat)}</span><h4>${esc(n)}</h4><p>${esc(d.desc)}</p></div>
-                <div class="pe-ft"><span class="pe-more">자세히 보기 →</span><a class="pe-ask" href="#/contact">상담하기</a></div></article>`;}).join('')}</div>
+                <div class="pe-ft"><span class="pe-more">자세히 보기 →</span>${shareBtn(n)}<a class="pe-ask" href="#/contact">상담하기</a></div></article>`;}).join('')}</div>
             </div></details>`).join('')}
           <p class="tip">강사 일정과 진행 방식은 원 상황에 맞춰 상담 후 안내해 드립니다.</p>
         </div></section>`,
@@ -1676,6 +1721,9 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
         // #/training/tr 이면 원장님·교사연수(PART 1)로 바로 이동
         const bp=bookId?document.getElementById('bpubs'):(k==='training'&&m[2]==='tr'?document.getElementById('tr-sec'):null);
         if(otGo){ if(otGo[2]==='all'){ const cs=page.querySelector('.ot-cards'); if(cs) cs.scrollIntoView({block:'start',behavior:'instant'}); otAsk(-1); } else { const c=page.querySelector('[data-ot="'+(otGo[2]-1)+'"]'); if(c){ c.scrollIntoView({block:'center',behavior:'instant'}); c.click(); } } } else if(bp){bp.scrollIntoView({behavior:'instant'}); setTimeout(()=>bp.isConnected&&bp.scrollIntoView({behavior:'instant'}),400);} else window.scrollTo({top:0,behavior:'instant'});
+        // #/programs/영문주소 : 프로그램 공유 링크 — 상세 창을 바로 열어요
+        const sp=(k==='programs'||k==='training')&&m[2]?nameOf(m[2]):null;
+        if(sp){ window.openProgram(sp); document.title=sp+' | 동심 FUN미래교육'; }
       } else {
         const t=h.length>1&&!h.startsWith('#/')?document.querySelector(h):null;
         // #contact 처럼 영역 페이지에서도 보이는 곳이면 그대로 두고, 첫 화면 안의 곳이면 첫 화면으로 돌아갑니다

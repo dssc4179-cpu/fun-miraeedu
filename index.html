@@ -637,6 +637,13 @@
   .pd-g>b{font-size:14px}
   .pd-g a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:600;font-size:14px}
   .pd-g a:hover{border-color:var(--gold)}
+  .pd-row{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px;min-width:0}
+  .pd-row>span{font-weight:700;font-size:14px;line-height:1.4;word-break:keep-all}
+  .pd-row>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .pd-row a{justify-content:center;padding:7px 4px;font-size:13px;font-weight:800;white-space:nowrap}
+  .pd-g a.pd-dl{background:var(--green);border-color:var(--green);color:#fff}
+  .pd-g a.pd-dl:hover{background:#176f49;border-color:#176f49}
+  .pm-gal img,.gf-ph img,.tr-post img,.tr-prev img,.pe-pimg img{cursor:zoom-in}
   .pd-g small{color:var(--sub);white-space:nowrap}
   .pd-promo,.pd-ref{background:#fff8ef}
   .pm-files small{color:var(--sub);font-weight:500;white-space:nowrap}
@@ -1222,15 +1229,18 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
       const acts=vid+`<div class="pm-acts">${d.yt?`<a class="btn yt" href="https://www.youtube.com/watch?v=${esc(d.yt)}" target="_blank" rel="noopener">▶ ${esc(d.vidTitle||'소개 영상')} 보기</a>`:''}${d.link&&d.link.href?`<a class="btn btn-line" href="${esc(d.link.href)}" target="_blank" rel="noopener">${esc(d.link.label||'자세히 보기')}</a>`:''}</div>`;
       if(d.vidFirst) parts.push(acts);
       if(imgs.length) parts.push(`<h4>📷 ${esc(d.hImg||'안내 사진')} <small style="color:var(--sub);font-weight:600">${imgs.length}장</small></h4>
-        <div class="pm-gal" id="pm-gal">${imgs.map((u,i)=>`<img src="${esc(asset(u))}" alt="${esc(n)} 안내 ${i+1}" loading="lazy">`).join('')}</div>
-        ${imgs.length>1?`<div class="pm-galnav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><span>옆으로 넘겨 보세요</span><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>`:''}`);
+        <div class="pm-gal" id="pm-gal">${imgs.map((u,i)=>`<img src="${esc(asset(u))}" alt="${esc(n)} 안내 ${i+1}" loading="lazy" tabindex="0" role="button" title="크게 보기">`).join('')}</div>
+        ${imgs.length>1?`<div class="pm-galnav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><span>🔍 사진을 누르면 크게 보여요</span><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>`:'<p class="pm-galnav" style="justify-content:center">🔍 사진을 누르면 크게 보여요</p>'}`);
       if(!d.hideStr && (d.strengths||[]).length) parts.push(`<h4>✨ ${esc(d.hStr||'이런 점이 좋아요')}</h4><ul class="pm-list">${d.strengths.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`);
       if((d.structure||[]).length) parts.push(`<h4>🧩 ${esc(d.hStruct||'구성')}</h4><div class="pm-struct">${d.structure.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`);
       if(!d.vidFirst) parts.push(acts);
       const files=(d.provided||[]).filter(f=>f.href);
       if(files.length) parts.push(`<h4>📂 ${esc(d.hFiles||'자료 다운로드')}</h4><div class="pm-files">${files.map(f=>`<a href="${esc(/^https?:/.test(f.href)?f.href:asset(f.href))}" target="_blank" rel="noopener" download="${esc(f.name||'')}"><span>📄 ${esc(f.label)}</span><small>${esc(f.desc||f.ext||'')}</small></a>`).join('')}</div>`);
       const docs=PROG_DOCS[key(n)]||[];
-      if(docs.length) parts.push(`<h4>📑 2026 프로그램 자료</h4><div class="pm-docs">${[['plan','📅','연간계획안','PDF'],['ot','🎓','OT PPT','PDF'],['promo','🎬','홍보영상','영상'],['ref','📺','참고영상','영상']].map(([t,ic,h,ty])=>{const g=docs.filter(x=>x[0]===t); return g.length?`<div class="pd-g pd-${t}"><b>${ic} ${h}</b>${g.map(x=>`<a href="${esc(x[2])}" target="_blank" rel="noopener"><span>${esc(x[1])}</span><small>${ty} 보기 ↗</small></a>`).join('')}</div>`:'';}).join('')}</div>`);
+      if(docs.length) parts.push(`<h4>📑 2026 프로그램 자료</h4><div class="pm-docs">${[['plan','📅','연간계획안','PDF'],['ot','🎓','OT PPT','PDF'],['promo','🎬','홍보영상','영상'],['ref','📺','참고영상','영상']].map(([t,ic,h,ty])=>{const g=docs.filter(x=>x[0]===t); return g.length?`<div class="pd-g pd-${t}"><b>${ic} ${h}</b>${g.map(x=>{
+        if(!/^docs26\//.test(x[2])) return `<a href="${esc(x[2])}" target="_blank" rel="noopener"><span>${esc(x[1])}</span><small>${ty} 보기 ↗</small></a>`;
+        const fn=(x[1].includes(key(n))?x[1]:key(n)+' '+x[1]).replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim()+'.pdf';
+        return `<div class="pd-row"><span>${esc(x[1])}</span><div><a href="${esc(x[2])}" target="_blank" rel="noopener" aria-label="${esc(x[1])} 보기">👁 보기</a><a class="pd-dl" href="${esc(x[2])}" download="${esc(fn)}" aria-label="${esc(x[1])} 내려받기">⬇ 내려받기</a></div></div>`;}).join('')}</div>`:'';}).join('')}</div>`);
       if(d.note) parts.push(`<div class="pm-note">${esc(d.note)}</div>`);
       parts.push(`<div class="pm-acts"><a class="btn kbtn" href="#/contact">💬 이 프로그램 상담하기</a>${shareBtn(n,'','이 프로그램 공유하기')}</div></div>`);
       box.innerHTML=parts.join('');
@@ -1248,7 +1258,7 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
       const nav=e.target.closest('[data-dir]');
       if(nav){const g=document.getElementById('pm-gal'); g.scrollBy({left:g.clientWidth*0.85*nav.dataset.dir,behavior:'smooth'});}
     });
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pm.classList.contains('open')) closeDetail();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pm.classList.contains('open')&&!document.querySelector('.lb:not([hidden])')) closeDetail();});
     window.addEventListener('hashchange',()=>{if(pm.classList.contains('open')) closeDetail(true);});
     document.querySelectorAll('.ptab').forEach(t=>t.addEventListener('click',()=>{
       document.querySelectorAll('.ptab').forEach(x=>x.classList.toggle('on',x===t));
@@ -1887,7 +1897,18 @@ const PROG_DOCS={"테비박스":[["ot","OT PPT","docs26/tebi-ot.pdf"],["promo","
       lb.hidden=false; document.body.style.overflow='hidden';
       requestAnimationFrame(()=>{track.scrollLeft=track.clientWidth*i; lbCap();});
     }
-    const closeLB=()=>{lb.hidden=true; track.innerHTML=''; document.body.style.overflow='';};
+    // 상세 창 위에서 열었으면 뒤 화면은 계속 멈춰 둬요
+    const closeLB=()=>{lb.hidden=true; track.innerHTML=''; document.body.style.overflow=document.getElementById('pm').classList.contains('open')?'hidden':'';};
+    // 프로그램 안내 사진 · 선물 · 강사/연수 포스터: 누르면 크게 보기
+    const PIC='#pm-gal img,.gf-ph img,.tr-post,.tr-prev a,.pe-pimg';
+    function openPic(el){
+      const box=el.closest('#pm-gal,.tr-prev,.pe-prof'), all=box?[...box.querySelectorAll(PIC)]:[el], i=all.indexOf(el);
+      const im=all.map(x=>x.tagName==='IMG'?x:x.querySelector('img'));
+      const name=el.closest('#pm')?document.getElementById('pm-title').textContent:im[i].alt.replace(/<[a-z]+>/g,' ');
+      openSlides(name, im.map((x,k)=>{const c=x.cloneNode(); ['tabindex','role','title','class','style'].forEach(a=>c.removeAttribute(a)); c.loading=Math.abs(k-i)>1?'lazy':'eager'; return c.outerHTML;}), i);
+    }
+    document.addEventListener('click',e=>{ if(e.ctrlKey||e.metaKey||e.shiftKey) return; const el=e.target.closest(PIC); if(el){e.preventDefault(); openPic(el);} });
+    document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#pm-gal img')){e.preventDefault(); openPic(e.target);} });
     track.addEventListener('scroll',()=>lbCap(),{passive:true});
     track.addEventListener('scrollend',()=>lbCap());
     lb.addEventListener('click',e=>{

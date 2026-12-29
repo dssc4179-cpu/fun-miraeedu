@@ -933,6 +933,24 @@
   #home .hero .cta{margin-top:32px}
   #home .hero .btn{padding:16px 28px;font-size:17px}
 
+  /* 추천 교구 · 얼음블럭 */
+  #home .ice{background:#dff0fd;padding:64px 0}
+  .ice .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+  .ice h2{font-size:clamp(34px,4.6vw,54px);line-height:1.15;letter-spacing:-.02em;color:#0b4fb3}
+  .ice-l{margin:14px 0 26px;font-size:18px;line-height:1.65;color:#2b3b5e;word-break:keep-all}
+  .ice-p span{display:block;font-size:16px;font-weight:600;color:#2b3b5e}
+  .ice-p b{display:block;font-family:var(--head);font-size:clamp(38px,4.8vw,56px);font-weight:800;line-height:1.2;color:#d3141c}
+  .ice-p small{font-size:.55em;margin-left:2px}
+  .ice-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .ice-b .btn{padding:16px 26px;font-size:17px}.ice-go{background:#0b4fb3;color:#fff}
+  .ice .ice-g{grid-column:auto}
+  .ice-g{grid-template-columns:1.58fr 1fr;grid-template-rows:1fr 1fr auto;gap:12px}
+  .ice-g a{min-height:0;overflow:hidden;border-radius:20px;cursor:zoom-in}.ice-g a:first-child{grid-row:1/3}
+  .ice-g img{display:block;width:100%;height:100%;object-fit:cover}.ice-g a:first-child img{height:auto}
+  .ice-g p{grid-column:1/-1;font-size:14px;color:#3d4d70}
+  @media(max-width:900px){#home .ice{padding:40px 0}.ice .wrap{grid-template-columns:1fr;gap:28px}.ice-l{font-size:16.5px;margin:10px 0 18px}.ice-b{margin-top:20px}}
+  @media(max-width:600px){.ice-g{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}.ice-g a:first-child{grid-row:auto;grid-column:1/-1}.ice-g a{border-radius:16px}.ice-b .btn{flex:1;justify-content:center;padding:15px 10px;font-size:16px;white-space:nowrap}}
+
   /* 스마트 도서관 · 원가 */
   #home .svc2{padding:28px 0 0}
   #home .sv{padding:30px 32px;gap:22px;border-radius:24px}
@@ -1155,6 +1173,24 @@
       </div>
     </div>
   </div>
+
+  <!-- 추천 교구 · 리얼한 얼음블럭 (내리려면 이 section을 통째로 지우세요) -->
+  <section class="ice" id="iceblock" aria-label="추천 교구 리얼한 얼음블럭">
+    <div class="wrap">
+      <div class="ice-t">
+        <h2>리얼한 얼음블럭</h2>
+        <p class="ice-l">쌓고, 만들고, 상상하는 창의 블록.<br>겨울엔 얼음마을, 여름엔 시원한 냇가가 됩니다.</p>
+        <p class="ice-p"><span>동심 FUN미래교육 특별가</span><b>250,000<small>원</small></b><span>블루 20개 + 화이트 20개, 총 40개</span></p>
+        <div class="ice-b"><a href="#/contact/ice" class="btn ice-go">얼음블럭 문의하기</a><a href="#/goods" class="btn btn-line">교구 더 보기</a></div>
+      </div>
+      <div class="ice-g gd-set">
+        <a class="gd-pic" href="fun/goods/iceblock-2.webp"><img src="fun/goods/iceblock-2.webp" alt="리얼한 얼음블럭" width="1199" height="1312"></a>
+        <a class="gd-pic" href="fun/goods/iceblock-winter.webp"><img src="fun/goods/iceblock-winter.webp" alt="얼음블럭 겨울 놀이 얼음마을" width="624" height="499"></a>
+        <a class="gd-pic" href="fun/goods/iceblock-summer.webp"><img src="fun/goods/iceblock-summer.webp" alt="얼음블럭 여름 놀이 시원한 냇가" width="616" height="481"></a>
+        <p>누르면 크게 보여요. 놀이 사진은 연출 예시입니다.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- 우리원 스마트 도서관 · 원가 만들기 바로가기 -->
   <section class="svc2" aria-label="우리원 특별 서비스">
@@ -2046,8 +2082,9 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
         if(otGo){ libTab=1; otKind=otGo[1]; otOpen=-1; otLinks=null; }
         paint(k); document.body.classList.add('sub');
         // #/contact/smartlib · #/contact/wonga : 관심 분야를 미리 고르고, 원가 페이지에서 적은 내용을 옮겨 담아요
-        if(k==='contact'&&/^(smartlib|wonga)$/.test(m[2]||'')){
-          const f=document.getElementById('ct-form'), want=NAV.find(n=>n[0]===m[2])[1];
+        if(k==='contact'&&/^(smartlib|wonga|ice)$/.test(m[2]||'')){
+          const f=document.getElementById('ct-form'), want=m[2]==='ice'?'교구 · 가방':NAV.find(n=>n[0]===m[2])[1];
+          if(m[2]==='ice') f.elements['문의 내용'].value='[리얼한 얼음블럭] 구매 문의드립니다.\n수량: ';
           f.querySelectorAll('[name="관심 분야"]').forEach(c=>{if(c.value===want) c.checked=true;});
           if(m[2]==='wonga'&&songAsk){ f.elements['원 이름'].value=songAsk.won; f.elements['문의 내용'].value=songAsk.text; }
         }

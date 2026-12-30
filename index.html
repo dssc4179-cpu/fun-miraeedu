@@ -742,6 +742,11 @@
   .pm-files a:hover{border-color:var(--gold)}
   .pm-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
   .pd-g{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;align-content:start;background:#fafbff}
+  .pd-g.hit{outline:3px solid var(--gold);outline-offset:2px}
+  .pm-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .pm-jump button{flex:1 1 130px;min-height:44px;border:0;border-radius:12px;padding:10px 12px;background:var(--green);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .pm-jump button:hover{background:#176f49}
+  .pm-jump i{font-style:normal}
   .pd-g>b{font-size:14px}
   .pd-g a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:600;font-size:14px}
   .pd-g a:hover{border-color:var(--gold)}
@@ -1512,6 +1517,9 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
       </div><div class="pm-body">`);
       parts.push(`<p class="pm-desc">${esc(d.intro||d.desc)}</p>`);
       if(!d.hideMeta && (d.audience||d.size)) parts.push(`<div class="pm-meta">${d.audience?`<div><b>대상</b>${esc(d.audience)}</div>`:''}${d.size?`<div><b>원 규모</b>${esc(d.size)}</div>`:''}</div>`);
+      const docs=PROG_DOCS[key(n)]||[];   // 자료는 창 아래쪽에 있어서, 맨 위에 바로 가기 버튼을 둬요
+      const jump=[['plan','📅 연간계획안'],['ot','🎓 OT 자료'],['promo','🎬 홍보자료'],['ref','📺 참고영상']].filter(j=>docs.some(x=>x[0]===j[0]));
+      if(jump.length) parts.push(`<div class="pm-jump">${jump.map(j=>`<button type="button" data-jump="${j[0]}">${j[1]} <i aria-hidden="true">↓</i></button>`).join('')}</div>`);
       const vid=d.mp4?`<h4>🎬 ${esc(d.vidTitle||'소개 영상')}</h4><video class="pm-vid" src="${esc(d.mp4)}" controls playsinline preload="metadata"></video>`:'';
       const acts=vid+`<div class="pm-acts">${d.yt?`<a class="btn yt" href="https://www.youtube.com/watch?v=${esc(d.yt)}" target="_blank" rel="noopener">▶ ${esc(d.vidTitle||'소개 영상')} 보기</a>`:''}${d.link&&d.link.href?`<a class="btn btn-line" href="${esc(d.link.href)}" target="_blank" rel="noopener">${esc(d.link.label||'자세히 보기')}</a>`:''}</div>`;
       if(d.vidFirst) parts.push(acts);
@@ -1523,7 +1531,6 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
       if(!d.vidFirst) parts.push(acts);
       const files=(d.provided||[]).filter(f=>f.href);
       if(files.length) parts.push(`<h4>📂 ${esc(d.hFiles||'자료 다운로드')}</h4><div class="pm-files">${files.map(f=>`<a href="${esc(/^https?:/.test(f.href)?f.href:asset(f.href))}" target="_blank" rel="noopener" download="${esc(f.name||'')}"><span>📄 ${esc(f.label)}</span><small>${esc(f.desc||f.ext||'')}</small></a>`).join('')}</div>`);
-      const docs=PROG_DOCS[key(n)]||[];
       if(docs.length) parts.push(`<h4>📑 프로그램 자료</h4><div class="pm-docs">${[['plan','📅','연간계획안','PDF'],['ot','🎓','OT PPT','PDF'],['promo','🎬','홍보영상','영상'],['ref','📺','참고영상','영상']].map(([t,ic,h,ty])=>{const g=docs.filter(x=>x[0]===t); return g.length?`<div class="pd-g pd-${t}"><b>${ic} ${t==='promo'&&g.some(x=>/\.pdf$/.test(x[2]))?'홍보자료':h}</b>${g.map(x=>{
         if(/^https?:/.test(x[2])) return `<a href="${esc(x[2])}" target="_blank" rel="noopener"><span>${esc(x[1])}</span><small>${ty} 보기 ↗</small></a>`;
         const fn=(x[1].includes(key(n))?x[1]:key(n)+' '+x[1]).replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim()+x[2].slice(x[2].lastIndexOf('.'));
@@ -1542,6 +1549,8 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
     list.addEventListener('keydown',e=>{const c=e.target.closest('.pcard.has'); if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); openDetail(c.dataset.p);}});
     pm.addEventListener('click',e=>{
       if(e.target===pm||e.target.closest('.pm-x')) return closeDetail();
+      const jb=e.target.closest('[data-jump]');
+      if(jb){ const g=box.querySelector('.pd-'+jb.dataset.jump); if(g){ g.scrollIntoView({block:'center'}); g.classList.add('hit'); setTimeout(()=>g.classList.remove('hit'),1800); const f=g.querySelector('a'); if(f) f.focus({preventScroll:true}); } return; }
       const nav=e.target.closest('[data-dir]');
       if(nav){const g=document.getElementById('pm-gal'); g.scrollBy({left:g.clientWidth*0.85*nav.dataset.dir,behavior:'smooth'});}
     });

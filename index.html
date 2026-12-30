@@ -953,14 +953,19 @@
   @media(min-width:961px){#home .hero.ny .wrap{grid-template-columns:1.08fr 1fr;gap:32px}}
   .ny-ref{position:absolute;left:0;top:100%;width:100%;height:var(--sea)}
   .ny-hny{font:500 27px var(--head);letter-spacing:.06em;fill:#b0551f}
-  .ny-yr{font:700 76px var(--head);letter-spacing:.02em;fill:#6d1a1a}
+  .ny-yr{font:700 78px var(--head);letter-spacing:.02em;fill:#6d1a1a}
+  .ny-v{position:relative;z-index:1;margin-bottom:-34px;border:6px solid #fff;border-radius:22px;overflow:hidden;background:#c1523c;box-shadow:0 18px 40px rgba(120,50,20,.28);line-height:0}
+  .ny-v video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .ny-v button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(42,22,19,.82);color:#fff;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer}
+  .ny-v button:hover{background:#c93f29}.ny-v button[hidden]{display:none}
   .ny-star{position:absolute;pointer-events:none;animation:nytw 4s ease-in-out infinite}
   .ny-star.s1{width:150px;right:3%;top:18px}.ny-star.s2{width:96px;left:1%;top:44%;animation-delay:1.3s}.ny-star.s3{width:84px;left:54%;top:30px;animation-delay:2.2s}
   @media(max-width:1400px){.ny-star.s2{display:none}}
   @keyframes nytw{50%{opacity:.45;transform:scale(.92)}}
   .ny-hop{animation:nyhop 2.6s ease-in-out infinite}.ny-hop.b{animation-delay:.7s}
   @keyframes nyhop{0%,100%{transform:translateY(5px)}50%{transform:translateY(0)}}
-  @media(max-width:960px){#home .hero.ny{--sea:60px;padding:48px 0 var(--sea)}#home .hero.ny .wrap{gap:26px}.ny-t{padding-bottom:0}#home .hero.ny .scene{width:min(100%,520px);margin:0 auto}.ny-star.s1{width:84px;top:2px;right:-22px}.ny-star.s2{display:none}.ny-star.s3{width:52px;left:70%;top:46%}}
+  @media(max-width:960px){#home .hero.ny{--sea:60px;padding:48px 0 var(--sea)}#home .hero.ny .wrap{gap:26px}.ny-t{padding-bottom:0}#home .hero.ny .scene{width:min(100%,520px);margin:0 auto}.ny-star.s1{width:84px;top:2px;right:-22px}.ny-star.s2{display:none}.ny-star.s3{display:none}}
+  @media(max-width:700px){#home .hero.ny{--sea:44px;padding-top:26px}#home .hero.ny .wrap{gap:12px}#home .hero.ny h1{margin-bottom:12px}#home .hero.ny p.lead{margin-bottom:12px;font-size:16px}#home .hero.ny .cta{margin-top:18px}#home .hero.ny .btn{padding:13px 20px;font-size:16px}.ny-v{margin-bottom:-22px;border-width:4px;border-radius:18px}.ny-v button{font-size:14px;padding:0 13px;right:8px;bottom:8px}#home .ice{padding-top:30px}}
 
   /* 새해 인사 창 */
   .nyp{position:fixed;inset:0;z-index:1100;background:rgba(60,24,14,.55);display:grid;place-items:center;padding:16px}
@@ -1142,11 +1147,11 @@
           <a href="#/contact" class="btn ny-ln">상담 문의</a>
         </div>
       </div>
-      <div class="scene" aria-hidden="true">
-        <svg class="ny-sun" viewBox="0 72 620 378" xmlns="http://www.w3.org/2000/svg">
+      <div class="scene">
+        <svg class="ny-sun" aria-hidden="true" viewBox="0 0 620 176" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="ny-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec2"/><stop offset=".45" stop-color="#fcd592"/><stop offset=".72" stop-color="#fab567"/><stop offset="1" stop-color="#f8955a"/></linearGradient>
-            <path id="ny-arc" d="M80 345 A230 230 0 0 1 540 345"/>
+            <path id="ny-arc" d="M68 278 A242 242 0 0 1 552 278"/>
             <symbol id="ny-spark" viewBox="0 0 100 100"><path fill="#fbbf94" d="M50 28 C52 44 56 48 72 50 C56 52 52 56 50 72 C48 56 44 52 28 50 C44 48 48 44 50 28Z M49.3 0h1.4l.5 20h-2.4z M48.8 80h2.4l-.5 20h-1.4z M0 49.3v1.4l20 .5v-2.4z M80 48.8v2.4l20-.5v-1.4z"/></symbol>
             <symbol id="ny-sheep" viewBox="0 0 430 382" overflow="visible">
               <g fill="#f5e3dc"><ellipse cx="34" cy="142" rx="30" ry="46" transform="rotate(22 34 142)"/><ellipse cx="358" cy="108" rx="28" ry="44" transform="rotate(-24 358 108)"/></g>
@@ -1160,14 +1165,13 @@
               <path d="M187 163 L197 172 L206 160 M197 172 V184 M184 191 Q199 196 212 184" fill="none" stroke="#161211" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
             </symbol>
           </defs>
-          <circle cx="310" cy="345" r="212" fill="url(#ny-g)"/>
+          <circle cx="310" cy="278" r="226" fill="url(#ny-g)"/>
           <text class="ny-hny"><textPath href="#ny-arc" startOffset="50%" text-anchor="middle">HAPPY NEW YEAR</textPath></text>
-          <text class="ny-yr" x="309" y="270" text-anchor="middle">2027</text>
-          <path d="M216 296H402" stroke="#6d1a1a" stroke-width="2"/>
-          <g fill="#ffeedb"><rect x="330" y="394" width="190" height="11" rx="5.5"/><rect x="150" y="404" width="112" height="10" rx="5"/><rect x="170" y="430" width="170" height="7" rx="3.5"/></g>
-          <g class="ny-hop"><use href="#ny-sheep" x="0" y="258" width="219" height="195"/></g>
-          <g class="ny-hop b"><use href="#ny-sheep" x="398" y="254" width="222" height="198"/></g>
+          <text class="ny-yr" x="310" y="150" text-anchor="middle">2027</text>
+          <g class="ny-hop"><use href="#ny-sheep" x="14" y="46" width="152" height="135"/></g>
+          <g class="ny-hop b"><use href="#ny-sheep" x="454" y="46" width="152" height="135"/></g>
         </svg>
+        <div class="ny-v" id="ny-v"><video src="fun/newyear/2027.mp4" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="동심 FUN미래교육 2027 새해 인사 영상"></video><button type="button">🔊 소리 켜고 보기</button></div>
         <svg class="ny-ref" viewBox="0 0 620 90" preserveAspectRatio="xMidYMin meet"><defs><linearGradient id="ny-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb9a80"/><stop offset=".5" stop-color="#ffa860"/><stop offset="1" stop-color="#fcb76e"/></linearGradient></defs><path fill="url(#ny-r)" d="M80 0H540C552 6 556 14 550 20H440C432 22 432 30 440 30H486C492 34 490 40 484 42H430C424 44 424 50 430 52H470C474 56 472 60 466 60H400C394 62 394 68 400 70H440V78H190V70H236C240 68 240 62 236 60H160V52H210C216 50 216 44 210 42H124V32H178C184 30 184 24 178 22L80 10Z"/></svg>
       </div>
     </div>
@@ -1345,6 +1349,16 @@
 <script src="programs-share.js"></script>
 <script src="books-data.js"></script>
 <script>
+  // ── 새해 영상 ── 첫 화면에서 보일 때만 소리 없이 돌고, 버튼을 누르면 처음부터 소리와 함께 나와요
+  (()=>{
+    const box=document.getElementById('ny-v'); if(!box) return; const v=box.querySelector('video'), b=box.querySelector('button'), pop=document.getElementById('nyp'); let vis=false, own=false;
+    const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+    const go=()=>{ if(vis&&pop.hidden){ if(!own&&!calm) v.play().catch(()=>{}); } else v.pause(); };
+    v.muted=true; new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting; go();},{threshold:.35}).observe(box);
+    new MutationObserver(go).observe(pop,{attributes:true,attributeFilter:['hidden']});
+    b.addEventListener('click',()=>{ own=true; b.hidden=true; v.controls=true; v.loop=false; v.muted=false; v.currentTime=0; v.play().catch(()=>{}); v.focus({preventScroll:true}); });
+    v.addEventListener('ended',()=>{ own=false; b.hidden=false; v.controls=false; v.loop=true; v.muted=true; go(); });
+  })();
   // ── 새해 인사 창 ── 첫 화면에 들어오면 한 번 떠요. 설 연휴가 지나면 저절로 안 떠요
   (()=>{
     const NY_END='2027-02-10', box=document.getElementById('nyp'), im=box.querySelector('img');

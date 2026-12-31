@@ -302,7 +302,7 @@
   .gitem .ph{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:90px}
   .price{font-size:26px;font-weight:900;color:var(--navy);margin-top:10px}
   .price small{font-size:13px;color:var(--sub);font-weight:600;margin-left:6px}
-  .ltabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+  .ltabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
   .ltabs button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 12px;font:inherit;font-weight:800;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
   .ltabs button span{font-size:28px}
   .ltabs button.on{border:2px solid var(--navy);background:#f5f7ff}
@@ -411,7 +411,7 @@
     .steps{gap:6px;padding-top:22px}
     .steps a{font-size:13px;padding:5px 12px 5px 5px}
     .steps a i{width:22px;height:22px}
-    .ltabs{grid-template-columns:1fr 1fr} .ltabs button{font-size:13px;padding:14px 6px}
+    .ltabs{grid-template-columns:1fr 1fr} .ltabs button:last-child{grid-column:1/-1} .ltabs button{font-size:13px;padding:14px 6px}
     .box{padding:22px}
   }
 
@@ -1265,7 +1265,7 @@
         <a href="#/gifts" class="mcard"><span class="mic" style="background:#f0eaff">🎁</span><span><b>선물 · 주문</b><small>기념일 선물과 행사 · 교육용품</small></span><i>→</i></a>
         <a href="#/smartlib" class="mcard"><span class="mic" style="background:#e3efe7">🌳</span><span><b>스마트 도서관</b><small>FUN 책나무 · 그림책 대여와 독서 기록</small></span><i>→</i></a>
         <a href="#/wonga" class="mcard"><span class="mic" style="background:#ffeec2">🎵</span><span><b>원가 만들기</b><small>우리원만의 노래 만들기</small></span><i>→</i></a>
-        <a href="#/library" class="mcard"><span class="mic" style="background:#e6f3ec">📂</span><span><b>자료실</b><small>연간계획안 · 교사 자료 받기</small></span><i>→</i></a>
+        <a href="#/library" class="mcard"><span class="mic" style="background:#e6f3ec">📂</span><span><b>자료실</b><small>연간계획안 · 행사자료 받기</small></span><i>→</i></a>
         <a href="#/contact" class="mcard"><span class="mic" style="background:#ffe9e2">💬</span><span><b>상담 문의</b><small>전화 · 카카오톡 · 상담 신청서</small></span><i>→</i></a>
       </div>
     </div>
@@ -2124,7 +2124,7 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
             <p class="tip">알집(ZIP) 파일이라 컴퓨터에서 받아 압축을 푼 뒤 사용해 주세요. 한글·파워포인트 파일은 원 이름과 내용을 고쳐 쓰실 수 있습니다.<br>자료는 우리 원 안에서 교육 목적으로만 사용해 주시고, 다른 곳에 나눠 주거나 올리지 말아 주세요.</p>`;
         } else body=`<h3 style="margin-top:0">${tabs[libTab][0]} ${tabs[libTab][1]}</h3><div class="soon">자료 준비 중 · 곧 이곳에 올라옵니다</div>`;
         return hero('RESOURCES','자료실','자료는 비밀번호 입력 후 내려받을 수 있습니다.<br>비밀번호는 담당자 또는 061-725-1922로 문의해 주세요.')+steps('library')+`
-          <section><div class="wrap"><div class="ltabs" id="lib-tabs">${tabs.map((t,i)=>`<button type="button" data-lt="${i}" class="${i===libTab?'on':''}"><span>${t[0]}</span>${t[1]}</button>`).join('')}</div>
+          <section><div class="wrap"><div class="ltabs" id="lib-tabs">${tabs.map((t,i)=>i===2?'':`<button type="button" data-lt="${i}" class="${i===libTab?'on':''}"><span>${t[0]}</span>${t[1]}</button>`).join('')}</div>
           <div class="box">${body}</div></div></section>`;
       }
     };
@@ -2179,7 +2179,7 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
         bookId=k==='books'?(m[2]||null):null;
         // #/library/ot-kg-1 ~ ot-dc-4 : OT 컨셉별 바로가기 (유치원 kg / 어린이집 dc, 컨셉 1~4)
         const otGo=k==='library'?/^ot-(kg|dc)-([1-4]|all)$/.exec(m[2]||''):null;
-        if(k==='library'&&m[2]==='edu'){ libTab=2; libQ=''; }
+        if(libTab===2||(k==='library'&&m[2]==='edu')){ libTab=0; libQ=''; }   // 교사 자료 칸은 2026-12-31에 숨김
         if(otGo){ libTab=1; otKind=otGo[1]; otOpen=-1; otLinks=null; }
         paint(k); document.body.classList.add('sub');
         // #/contact/smartlib · #/contact/wonga : 관심 분야를 미리 고르고, 원가 페이지에서 적은 내용을 옮겨 담아요

@@ -2275,7 +2275,7 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
     // ── 계획안 내려받기 (비밀번호) ──
     const SEASON={"salt":"Xl3saKvuXzcs37IoTI92pA==","iter":150000,"check":"l7jyEKJD1IA19UoSIRDADJFoALgbJmg2OWe6bmHHCzZqKVRPcQ==","files":{"s1":["2027 설날 제철콘텐츠 1. 웃음이 양양.zip",["season-0","season-1","season-2","season-3","season-4","season-5","season-6","season-7","season-8","season-9","season-10","season-11","season-12","season-13","season-14"],"application/zip",10615851],"s2":["2027 설날 제철콘텐츠 2. 빛나는 내일.zip",["season-15","season-16","season-17","season-18","season-19","season-1","season-20","season-21","season-22","season-7","season-23","season-13","season-24","season-11","season-25"],"application/zip",10634905]}};
     Object.assign(PLANS.files,SEASON.files);
-    const pset=id=>id in SEASON.files?SEASON:PLANS;   // 제철콘텐츠(s1, s2)는 비밀번호가 따로예요
+    const pset=id=>id in SEASON.files?SEASON:PLANS;   // 제철콘텐츠(s1, s2)는 비밀번호가 따로이고, 누를 때마다 물어봐요
     const planKeys=new Map(); let planWant=null;
     const pb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
     const pdec=(k,u)=>crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12));
@@ -2297,7 +2297,7 @@ const PROG_DOCS={"킨더로그":[["ot","학부모 설명회 PPT","docs26/kinder-
         set('✓ 받음'); setTimeout(()=>set(old),2500);
       }catch(e){ set('다시 눌러 주세요'); setTimeout(()=>set(old),3000); }
     }
-    page.addEventListener('click',e=>{const b=e.target.closest('[data-pf]'); if(!b) return; if(planKeys.has(pset(b.dataset.pf))) planSave(b.dataset.pf,b); else planOpen(b.dataset.pf);});
+    page.addEventListener('click',e=>{const b=e.target.closest('[data-pf]'); if(!b) return; const P=pset(b.dataset.pf); if(P!==SEASON&&planKeys.has(P)) planSave(b.dataset.pf,b); else planOpen(b.dataset.pf);});
     pwm.addEventListener('click',e=>{if(e.target===pwm||e.target.closest('[data-pwx]')||e.target.closest('.pw-help a')) planClose();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pwm.hidden) planClose();});
     pwm.querySelector('#pw-form').addEventListener('submit',async e=>{
